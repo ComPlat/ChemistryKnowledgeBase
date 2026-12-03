@@ -9,6 +9,7 @@ use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Title\Title;
 use SMW\DIProperty as SMWDIProperty;
 use SMW\DIWikiPage as SMWDIWikiPage;
+use SMW\Services\ServicesFactory;
 use WikiPage;
 
 class FSIndexer
@@ -70,7 +71,7 @@ class FSIndexer
         }
         $dependant = [];
         $subject = SMWDIWikiPage::newFromTitle($title);
-        $store = ApplicationFactory::getInstance()->getStore();
+        $store = ServicesFactory::getInstance()->getStore();
         $inProperties = $store->getInProperties($subject);
 
         foreach ($inProperties as $inProperty) {
