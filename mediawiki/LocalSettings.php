@@ -282,7 +282,7 @@ $smwgQUpperbound = 999000;
 ## disable concept caching
 ## cf. http://semantic-mediawiki.org/wiki/Help:Configuration#Settings_for_concept_queries and http://semantic-mediawiki.org/wiki/Help:Concept_caching
 $smwgQConceptMaxSize = 24;
-$smwgQConceptCaching = CONCEPT_CACHE_NONE;
+$smwgQConceptCaching = 'none';
 # lifetime in minutes, might be irrelevant for CONCEPT_CACHE_NONE
 $smwgQConceptCacheLifetime = 24 * 60;
 
@@ -293,7 +293,7 @@ $smwgQConceptCacheLifetime = 24 * 60;
 $smwgEnabledDeferredUpdate = false;
 //$smwgEnableUpdateJobs=false;
 //$smwgEnabledHttpDeferredJobRequest=false;
-$smwgFieldTypeFeatures = SMW_FIELDT_CHAR_NOCASE;
+$smwgFieldTypeFeatures = ['char-nocase'];
 
 #################################################################
 # Chemistry
