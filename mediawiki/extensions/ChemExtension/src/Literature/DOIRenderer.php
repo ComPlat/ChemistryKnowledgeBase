@@ -141,7 +141,7 @@ class DOIRenderer
             $output = $doiRenderer->renderReference($l['data']);
             $extText .= $output;
         }
-        $extText = \Sanitizer::stripAllTags($extText);
+        $extText = \Sanitizer::stripAllTags($extText ?? '');
     }
 
 }
