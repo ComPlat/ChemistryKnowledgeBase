@@ -106,7 +106,7 @@ class CheckServices extends SpecialPage
             $curlErrno = curl_errno($ch);
             if ($curlErrno !== 0) {
                 $responses[$i] = ['_error' => 'curl error: ' . curl_error($ch)];
-            } elseif ($httpCode !== 200) {
+            } elseif ($httpCode < 200 || $httpCode > 299) {
                 // Preserve the error message for logging, but leave output empty so merger skips.
                 $snippet = is_string($response) ? substr($response, 0, 500) : '';
                 $curlError = curl_error($ch);
