@@ -1,17 +1,16 @@
+Subject: [PATCH] updated FS2
+---
 Index: mediawiki/extensions/CategoryTree/modules/ext.categoryTree/ext.categoryTree.js
 IDEA additional info:
 Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 <+>UTF-8
 ===================================================================
 diff --git a/mediawiki/extensions/CategoryTree/modules/ext.categoryTree/ext.categoryTree.js b/mediawiki/extensions/CategoryTree/modules/ext.categoryTree/ext.categoryTree.js
---- a/mediawiki/extensions/CategoryTree/modules/ext.categoryTree/ext.categoryTree.js	(revision d287b0fcaae07df1d22514cb9ad67744b4df05c1)
-+++ b/mediawiki/extensions/CategoryTree/modules/ext.categoryTree/ext.categoryTree.js	(date 1675431299409)
-@@ -205,6 +205,8 @@
- 	$( function () {
- 		// Attach click handler for sidebar
- 		attachHandler( $( '#p-categorytree-portlet' ) );
-+
-+		attachHandler( $('#mw-data-after-content') );
- 	} );
- 
- }() );
+--- a/mediawiki/extensions/CategoryTree/modules/ext.categoryTree/ext.categoryTree.js	(revision 5831a1e8a877c10edffecab94ca2cb6b91b64074)
++++ b/mediawiki/extensions/CategoryTree/modules/ext.categoryTree/ext.categoryTree.js	(date 1797590884599)
+@@ -192,4 +192,5 @@
+ 	// Attach click handler for sidebar
+ 	// eslint-disable-next-line no-jquery/no-global-selector
+ 	attachHandler( $( '#p-categorytree-portlet' ) );
++	attachHandler( $('#mw-data-after-content') );
+ } );

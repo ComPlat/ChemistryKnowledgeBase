@@ -1,18 +1,21 @@
+Subject: [PATCH] activated indexing via FS2
+---
 Index: mediawiki/extensions/VisualEditor/lib/ve/src/ce/ve.ce.FocusableNode.js
 IDEA additional info:
 Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 <+>UTF-8
 ===================================================================
 diff --git a/mediawiki/extensions/VisualEditor/lib/ve/src/ce/ve.ce.FocusableNode.js b/mediawiki/extensions/VisualEditor/lib/ve/src/ce/ve.ce.FocusableNode.js
---- a/mediawiki/extensions/VisualEditor/lib/ve/src/ce/ve.ce.FocusableNode.js	(revision 92a17de35c76a939dc9904241d73bb6f40c0a485)
-+++ b/mediawiki/extensions/VisualEditor/lib/ve/src/ce/ve.ce.FocusableNode.js	(date 1664805518732)
-@@ -439,6 +439,9 @@
+--- a/mediawiki/extensions/VisualEditor/lib/ve/src/ce/ve.ce.FocusableNode.js	(revision 5831a1e8a877c10edffecab94ca2cb6b91b64074)
++++ b/mediawiki/extensions/VisualEditor/lib/ve/src/ce/ve.ce.FocusableNode.js	(date 1797591293010)
+@@ -431,6 +431,10 @@
  		selection = surfaceModel.getSelection(),
  		nodeRange = this.model.getOuterRange();
  
 +	if (ve.ce.FocusableNodeExtension) {
 +		ve.ce.FocusableNodeExtension.extend(this, e.target);
 +	}
- 	if ( e.type === 'touchend' && this.touchMoved ) {
- 		return;
- 	}
++
+ 	if ( e.which === OO.ui.MouseButtons.RIGHT ) {
+ 		// The same technique is used in ve.ce.TableNode:
+ 		// Make ce=true so we get cut/paste options in the context menu

@@ -205,14 +205,14 @@ diff --git a/mediawiki/extensions/PageForms/includes/PFFormPrinter.php b/mediawi
  END;
  
  		return $text;
-Index: mediawiki/extensions/PageForms/libs/foreign/select2/select2.js
+Index: mediawiki/extensions/PageForms/libs/foreign/select2/select2.full.js
 IDEA additional info:
 Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 <+>UTF-8
 ===================================================================
-diff --git a/mediawiki/extensions/PageForms/libs/foreign/select2/select2.js b/mediawiki/extensions/PageForms/libs/foreign/select2/select2.js
---- a/mediawiki/extensions/PageForms/libs/foreign/select2/select2.js	(revision eedbdf688e8320b0e7bfa4441800dfe682a2361b)
-+++ b/mediawiki/extensions/PageForms/libs/foreign/select2/select2.js	(date 1783009680381)
+diff --git a/mediawiki/extensions/PageForms/libs/foreign/select2/select2.full.js b/mediawiki/extensions/PageForms/libs/foreign/select2/select2.full.js
+--- a/mediawiki/extensions/PageForms/libs/foreign/select2/select2.full.js	(revision eedbdf688e8320b0e7bfa4441800dfe682a2361b)
++++ b/mediawiki/extensions/PageForms/libs/foreign/select2/select2.full.js	(date 1783009680381)
 @@ -4496,8 +4496,8 @@
      };
  
