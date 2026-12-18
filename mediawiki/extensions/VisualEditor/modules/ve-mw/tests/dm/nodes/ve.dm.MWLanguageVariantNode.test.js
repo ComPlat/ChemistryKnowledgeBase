@@ -28,7 +28,7 @@ QUnit.test.each( 'getPreviewHtml escapes language codes', {
 	}
 }, function ( assert, data ) {
 	// Make all codes unknown, so that the raw code is returned.
-	this.sandbox.stub( ve.init.platform, 'getLanguageName' ).callsFake( ( code ) => code );
+	this.sandbox.stub( ve.init.platform, 'getLanguageName', ( code ) => code );
 
 	assert.strictEqual(
 		ve.dm.MWLanguageVariantNode.static.getPreviewHtml( data.variantInfo ),
@@ -37,7 +37,7 @@ QUnit.test.each( 'getPreviewHtml escapes language codes', {
 } );
 
 QUnit.test( 'insertPreviewElements does not create elements from language codes', function ( assert ) {
-	this.sandbox.stub( ve.init.platform, 'getLanguageName' ).callsFake( ( code ) => code );
+	this.sandbox.stub( ve.init.platform, 'getLanguageName', ( code ) => code );
 	// Use an inert document, so that a failure does not run the payload.
 	const element = document.implementation.createHTMLDocument( '' ).createElement( 'span' );
 
@@ -51,7 +51,7 @@ QUnit.test( 'insertPreviewElements does not create elements from language codes'
 } );
 
 QUnit.test( 'language codes entered in the editor are stored unescaped', function ( assert ) {
-	this.sandbox.stub( ve.init.platform, 'getLanguageName' ).callsFake( ( code ) => code );
+	this.sandbox.stub( ve.init.platform, 'getLanguageName', ( code ) => code );
 	// Use an inert document, so that a failure does not run the payload.
 	const doc = document.implementation.createHTMLDocument( '' ),
 		// As if typed into the language input of the language variant inspector

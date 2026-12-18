@@ -315,7 +315,8 @@
 					if (Array.isArray(data) || typeof data == 'object') {
 						for (const key in data) {
 							const optionVal = (arrayType == 'indexed') ? data[key] : key;
-							const optionLabel = data[key];
+							const optionLabel = data[key].replace(/</g, '&lt;')
+								.replace(/>/g, '&gt;');
 							if (optionLabel == curValue) {
 								self.itemFound = true;
 							}
@@ -537,22 +538,7 @@
 	};
 
 	pf.ComboBoxInput.prototype.highlightText = function(suggestion) {
-		const searchTerm = this.getValue();
-		const searchRegexp = new RegExp("(?![^&;]+;)(?!<[^<>]*)(" +
-			searchTerm.replace(/([\^\$\(\)\[\]\{\}\*\.\+\?\|\\])/gi, "\\$1") +
-			")(?![^<>]*>)(?![^&;]+;)", "gi");
-		const itemLabel = suggestion.toString();
-		const loc = itemLabel.search(searchRegexp);
-		let t;
-
-		if (loc >= 0) {
-			t = itemLabel.slice(0, Math.max(0, loc)) +
-				'<strong>' + itemLabel.substr(loc, searchTerm.length) + '</strong>' +
-				itemLabel.slice(loc + searchTerm.length);
-		} else {
-			t = itemLabel;
-		}
-		return new OO.ui.HtmlSnippet(t);
+		return new OO.ui.HtmlSnippet( pf.highlightText( this.getValue(), suggestion ) );
 	};
 
 	pf.ComboBoxInput.prototype.checkIfAnyWordStartsWithInputValue = function(string, curValue) {

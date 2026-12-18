@@ -894,6 +894,16 @@ END;
 		$is_autoedit = $form_context == self::CONTEXT_AUTOEDIT;
 		$is_autocreate = $form_context == self::CONTEXT_AUTOCREATE;
 
+		// Inputs below construct OOUI PHP widgets. A form that is shown also
+		// needs the style modules. Autocreate only turns a form definition
+		// into page text while another page is rendering, so it configures
+		// the PHP theme and does not add those modules to that page.
+		if ( $is_autocreate ) {
+			OutputPage::setupOOUI();
+		} else {
+			$out->enableOOUI();
+		}
+
 		// Disable all form elements if user doesn't have edit
 		// permission - two different checks are needed, because
 		// editing permissions can be set in different ways.
@@ -976,6 +986,12 @@ END;
 			if ( $out->getTitle() != null ) {
 				$out->setPageTitle( wfMessage( 'badaccess' )->text() );
 				if ( $permissionStatus ) {
+					if ( $permissionStatus->isGood() ) {
+						// A PageForms::UserCanEditPage handler can deny the edit
+						// without a MediaWiki permission error; formatPermissionStatus()
+						// would then return an empty string. Show the generic message.
+						$permissionStatus->error( 'badaccess-group0' );
+					}
 					$out->addWikiTextAsInterface( $out->formatPermissionStatus( $permissionStatus, 'edit' ) );
 				} else {
 					// MW < 1.43
@@ -989,8 +1005,7 @@ END;
 
 		if ( $wgPageFormsShowExpandAllLink ) {
 			$form_text .= Html::rawElement( 'p', [ 'id' => 'pf-expand-all' ],
-				// @TODO - add an i18n message for this.
-				Html::element( 'a', [ 'href' => '#' ], 'Expand all collapsed parts of the form' ) ) . "\n";
+				Html::element( 'a', [ 'href' => '#' ], wfMessage( 'pf-expand-all-collapsed' )->text() ) ) . "\n";
 		}
 
 		$parser = $services->getParserFactory()->getInstance();
@@ -1087,7 +1102,7 @@ END;
 						$previous_template_name = '';
 					}
 					if ( count( $tag_components ) < 2 ) {
-						throw new MWException( 'Error: a template name must be specified in each "for template" tag.' );
+						throw new MWException( wfMessage( 'pf-formdefinition-no-template-name' )->text() );
 					}
 					$template_name = str_replace( '_', ' ', self::getParsedValue( $parser, $tag_components[1] ) );
 					$is_new_template = ( $template_name != $previous_template_name );
@@ -1142,7 +1157,7 @@ END;
 				// =====================================================
 				} elseif ( $tag_title == 'end template' ) {
 					if ( count( $tag_components ) > 1 ) {
-						throw new MWException( '<div class="error">Error in form definition: \'end template\' tag cannot contain any additional parameters.</div>' );
+						throw new MWException( wfMessage( 'pf-formdefinition-end-template-params' )->text() );
 					}
 					if ( $source_is_page ) {
 						// Add any unhandled template fields
@@ -1736,9 +1751,10 @@ END;
 
 			$multipleTemplateHTML = '';
 			if ( $tif ) {
+				$introHTML = Sanitizer::escapeHtmlAllowEntities( $tif->getIntro() ?? '' );
 				if ( $tif->getLabel() != null ) {
 					$fieldsetStartHTML = "<fieldset>\n" . Html::element( 'legend', [], $tif->getLabel() ) . "\n";
-					$fieldsetStartHTML .= $tif->getIntro();
+					$fieldsetStartHTML .= $introHTML;
 					if ( !$tif->allowsMultiple() ) {
 						$form_text .= $fieldsetStartHTML;
 					} elseif ( $tif->allowsMultiple() && $tif->getInstanceNum() == 0 ) {
@@ -1746,10 +1762,10 @@ END;
 					}
 				} else {
 					if ( !$tif->allowsMultiple() ) {
-						$form_text .= $tif->getIntro();
+						$form_text .= $introHTML;
 					}
 					if ( $tif->allowsMultiple() && $tif->getInstanceNum() == 0 ) {
-						$multipleTemplateHTML .= $tif->getIntro();
+						$multipleTemplateHTML .= $introHTML;
 					}
 				}
 			}
@@ -2117,7 +2133,7 @@ END;
 				$inputName .= '_translate_number_tag';
 			}
 			$translateTag = $form_field->getFieldArg( 'translate_number_tag' );
-			$text .= "<input type='hidden' name='$inputName' value='$translateTag'/>";
+			$text .= Html::hidden( $inputName, $translateTag );
 		}
 	}
 

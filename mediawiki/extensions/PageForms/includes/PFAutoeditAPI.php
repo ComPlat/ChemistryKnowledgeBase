@@ -6,6 +6,7 @@
  * @ingroup PageForms
  */
 
+use MediaWiki\Context\DerivativeContext;
 use MediaWiki\EditPage\EditPage;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
@@ -42,6 +43,11 @@ class PFAutoeditAPI extends ApiBase {
 	 * Error level used for debug messages.
 	 */
 	public const DEBUG = 3;
+
+	/**
+	 * Option keys that only this class sets. The request must not set them.
+	 */
+	private const INTERNAL_OPTION_KEYS = [ 'formHTML', 'formtitle', 'blankTarget' ];
 
 	private $mOptions = [];
 
@@ -126,7 +132,7 @@ class PFAutoeditAPI extends ApiBase {
 		$this->getOutput()->enableOOUI();
 
 		if ( PFUtils::ignoreFormName( $this->mOptions['form'] ) ) {
-			$this->logMessage( $this->msg( 'pf_autoedit_invalidform', $this->mOptions['form'] )->parse() );
+			$this->logMessage( $this->msg( 'pf_autoedit_invalidform' )->plaintextParams( $this->mOptions['form'] )->parse() );
 			return;
 		}
 
@@ -135,7 +141,8 @@ class PFAutoeditAPI extends ApiBase {
 		} catch ( Exception $e ) {
 			// This has to be Exception, not MWException, due to
 			// DateTime errors and possibly others.
-			$this->logMessage( PFUtils::getParser()->recursiveTagParseFully( $e->getMessage() ), $e->getCode() );
+			// The text can contain request values. Do not parse it as wikitext.
+			$this->logMessage( Sanitizer::removeSomeTags( $e->getMessage() ), $e->getCode() );
 		}
 
 		$this->finalizeResults();
@@ -164,6 +171,10 @@ class PFAutoeditAPI extends ApiBase {
 		if ( array_key_exists( 'query', $this->mOptions ) ) {
 			$this->addOptionsFromString( $this->mOptions['query'] );
 			unset( $this->mOptions['query'] );
+		}
+
+		foreach ( self::INTERNAL_OPTION_KEYS as $internalKey ) {
+			unset( $this->mOptions[$internalKey] );
 		}
 
 		// if an action is explicitly set in the form data, use that
@@ -263,7 +274,7 @@ class PFAutoeditAPI extends ApiBase {
 
 				// if the specified target title is invalid, give up
 				if ( !$targetTitle instanceof Title ) {
-					throw new MWException( $this->msg( 'pf_autoedit_invalidtargetspecified', $this->mOptions['target'] )->parse() );
+					throw new MWException( $this->msg( 'pf_autoedit_invalidtargetspecified' )->plaintextParams( $this->mOptions['target'] )->parse() );
 				}
 
 				$formNames = PFFormLinker::getDefaultFormsForPage( $targetTitle );
@@ -281,33 +292,33 @@ class PFAutoeditAPI extends ApiBase {
 
 			$this->mOptions['form'] = $formNames[0];
 
-			$this->logMessage( 'Using ' . $this->mOptions['form'] . ' as default form.', self::DEBUG );
+			$this->logMessage( 'Using ' . htmlspecialchars( $this->mOptions['form'] ) . ' as default form.', self::DEBUG );
 		}
 
 		$formTitle = Title::makeTitleSafe( PF_NS_FORM, $this->mOptions['form'] );
 
 		// If the given form is not a valid title, give up.
 		if ( !( $formTitle instanceof Title ) ) {
-			throw new MWException( $this->msg( 'pf_autoedit_invalidform', $this->mOptions['form'] )->parse() );
+			throw new MWException( $this->msg( 'pf_autoedit_invalidform' )->plaintextParams( $this->mOptions['form'] )->parse() );
 		}
 
 		// If the form page is a redirect, follow the redirect.
 		if ( $formTitle->isRedirect() ) {
-			$this->logMessage( 'Form ' . $this->mOptions['form'] . ' is a redirect. Finding target.', self::DEBUG );
+			$this->logMessage( 'Form ' . htmlspecialchars( $this->mOptions['form'] ) . ' is a redirect. Finding target.', self::DEBUG );
 
 			$formWikiPage = MediaWikiServices::getInstance()->getWikiPageFactory()->newFromTitle( $formTitle );
 			$formTitle = $formWikiPage->getContent( RevisionRecord::RAW )->getRedirectTarget();
 
 			// If it's a double-redirect, give up.
 			if ( $formTitle->isRedirect() ) {
-				throw new MWException( $this->msg( 'pf_autoedit_redirectlimitexeeded', $this->mOptions['form'] )->parse() );
+				throw new MWException( $this->msg( 'pf_autoedit_redirectlimitexeeded' )->plaintextParams( $this->mOptions['form'] )->parse() );
 			}
 		}
 
 		// if specified or found form does not exist (e.g. is a red link), give up
 		// FIXME: Throw specialized error message, so a list of alternative forms can be shown
 		if ( !$formTitle->exists() ) {
-			throw new MWException( $this->msg( 'pf_autoedit_invalidform', $this->mOptions['form'] )->parse() );
+			throw new MWException( $this->msg( 'pf_autoedit_invalidform' )->plaintextParams( $this->mOptions['form'] )->parse() );
 		}
 
 		return $formTitle;
@@ -319,14 +330,8 @@ class PFAutoeditAPI extends ApiBase {
 
 		// If the specified target title is invalid, give up.
 		if ( !$targetTitle instanceof Title ) {
-			throw new MWException( $this->msg( 'pf_autoedit_invalidtargetspecified', $this->mOptions['target'] )->parse() );
+			throw new MWException( $this->msg( 'pf_autoedit_invalidtargetspecified' )->plaintextParams( $this->mOptions['target'] )->parse() );
 		}
-
-		$article = new Article( $targetTitle );
-
-		// set up a normal edit page
-		// we'll feed it our data to simulate a normal edit
-		$editor = new EditPage( $article );
 
 		// set up form data:
 		// merge data coming from the web request on top of some defaults
@@ -336,7 +341,8 @@ class PFAutoeditAPI extends ApiBase {
 				'wpUnicodeCheck' => 'ℳ𝒲♥𝓊𝓃𝒾𝒸ℴ𝒹ℯ',
 				'wpSummary' => '',
 				'wpStarttime' => wfTimestampNow(),
-				'wpEditToken' => $this->mOptions[ 'token' ] ?? $this->getUser()->getEditToken(),
+				// Use only a token that the client sends.
+				'wpEditToken' => $this->mOptions[ 'token' ] ?? '',
 				'action' => 'submit',
 			],
 			$this->mOptions
@@ -359,8 +365,24 @@ class PFAutoeditAPI extends ApiBase {
 		// set up a faux request with the simulated data
 		$request = new FauxRequest( $data, true );
 
+		$context = new DerivativeContext( $this->getContext() );
+		$context->setRequest( $request );
+
+		$article = new Article( $targetTitle );
+		$article->setContext( $context );
+
+		// set up a normal edit page
+		// we'll feed it our data to simulate a normal edit
+		$editor = new EditPage( $article );
+
 		// and import it into the edit page
-		$editor->importFormData( $request );
+		// SimpleAntiSpamConstraint was removed in MW 1.47, close to the importFormData() change
+		if ( class_exists( 'MediaWiki\EditPage\Constraint\SimpleAntiSpamConstraint' ) ) {
+			// @phan-suppress-next-line PhanParamTooMany
+			$editor->importFormData( $request );
+		} else {
+			$editor->importFormData();
+		}
 		$editor->pfFauxRequest = $request;
 
 		return $editor;
@@ -410,9 +432,18 @@ class PFAutoeditAPI extends ApiBase {
 	}
 
 	protected function doStore( EditPage $editor ) {
-		global $wgPageFormsDelayReload;
+		global $wgPageFormsDelayReload, $wgPageFormsAutoeditNamespaces;
 
 		$title = $editor->getTitle();
+
+		// Page text can set the target in the query string. Thus, check the final target.
+		if ( $this->getRequest()->getBool( 'isautoedit' ) ) {
+			$allowedNamespaces = array_merge( $wgPageFormsAutoeditNamespaces, [ NS_CATEGORY ] );
+			if ( !in_array( $title->getNamespace(), $allowedNamespaces ) ) {
+				$this->logMessage( $this->msg( 'pf-autoedit-invalidnamespace', $title->getNsText() )->parse() );
+				return;
+			}
+		}
 
 		// If they used redlink=1 and the page exists, redirect to the main article and send notice
 		if ( $this->getRequest()->getBool( 'redlink' ) && $title->exists() ) {
@@ -523,7 +554,7 @@ class PFAutoeditAPI extends ApiBase {
 				// article is too big (> $wgMaxArticleSize), after merging in the new section
 			case EditPage::AS_END:
 				// WikiPage::doEdit() was unsuccessful
-				throw new MWException( $this->msg( 'pf_autoedit_fail', $this->mOptions['target'] )->parse() );
+				throw new MWException( $this->msg( 'pf_autoedit_fail', $this->getTargetLinkWikitext() )->parse() );
 
 			case EditPage::AS_HOOK_ERROR:
 				// Article update aborted by a hook function
@@ -681,24 +712,21 @@ class PFAutoeditAPI extends ApiBase {
 		// set response text depending on the status and the requested action
 		if ( $this->mStatus === 200 ) {
 			if ( $this->mAction === self::ACTION_SAVE ) {
-				// We turn this into a link of the form [[:A|A]]
-				// so that pages in the File: namespace won't
-				// cause the actual image to be displayed.
-				$targetText = ':' . $this->mOptions['target'] . '|' . $this->mOptions['target'];
+				$targetText = $this->getTargetLinkWikitext();
 				if ( array_key_exists( 'blankTarget', $this->mOptions ) ) {
 					$successMsg = 'pf_autoedit_newpagesuccess';
 				} else {
 					$successMsg = 'pf_autoedit_success';
 				}
-				$responseText = $this->msg( $successMsg, $targetText, $this->mOptions['form'] )->parse();
+				$responseText = $this->msg( $successMsg, $targetText )
+					->plaintextParams( $this->mOptions['form'] )->parse();
 			} else {
 				$responseText = null;
 			}
 		} else {
 			// Display error.
 			if ( $this->mAction === self::ACTION_SAVE ) {
-				$targetText = ':' . $this->mOptions['target'] . '|' . $this->mOptions['target'];
-				$responseText = $this->msg( 'pf_autoedit_fail', $targetText )->parse();
+				$responseText = $this->msg( 'pf_autoedit_fail', $this->getTargetLinkWikitext() )->parse();
 			} else {
 				$responseText = null;
 			}
@@ -808,7 +836,7 @@ class PFAutoeditAPI extends ApiBase {
 			// if the specified target title is invalid, give up
 			if ( !$targetTitle instanceof Title ) {
 				$targetString = trim( preg_replace( '/<unique number(.*)>/', $titleNumber, $targetNameFormula ) );
-				throw new MWException( $this->msg( 'pf_autoedit_invalidtargetspecified', $targetString )->parse() );
+				throw new MWException( $this->msg( 'pf_autoedit_invalidtargetspecified' )->plaintextParams( $targetString )->parse() );
 			}
 
 			// If title exists already, cycle through numbers for
@@ -941,7 +969,7 @@ class PFAutoeditAPI extends ApiBase {
 				// the content of the page that was specified to be used for preloading
 				$preloadContent = PFUtils::getPageText( $preloadTitle, RevisionRecord::RAW );
 			} else {
-				$this->logMessage( $this->msg( 'pf_autoedit_invalidpreloadspecified', $this->mOptions['preload'] )->parse(), self::WARNING );
+				$this->logMessage( $this->msg( 'pf_autoedit_invalidpreloadspecified' )->plaintextParams( $this->mOptions['preload'] )->parse(), self::WARNING );
 			}
 		}
 
@@ -1237,22 +1265,58 @@ class PFAutoeditAPI extends ApiBase {
 					$key = $matches[1];
 				}
 			}
-			// if subsequent element does not exist yet or is a string (we prefer arrays over strings)
-			if ( !array_key_exists( $key, $array ) || is_string( $array[$key] ) ) {
+			// If subsequent element does not exist yet, create it as an
+			// empty array.  If it already exists as a string, upgrade to
+			// an array but preserve the existing scalar value as a
+			// numeric entry so that data is not silently lost.
+			// This happens when a field is submitted both as a plain
+			// value (Template[Field]=val) and with a sub-key marker
+			// (Template[Field][is_list]=1).  See T349900.
+			if ( !array_key_exists( $key, $array ) ) {
 				$array[$key] = [];
+			} elseif ( is_string( $array[$key] ) ) {
+				$prevValue = $array[$key];
+				$array[$key] = [];
+				if ( $prevValue !== '' ) {
+					$array[$key][] = $prevValue;
+				}
 			}
 
 			self::addToArray( $array[$key], $matches[2] . $matches[3], $value, false );
 		} else {
 			if ( $key ) {
-				// only add the string value if there is no child array present
 				if ( !array_key_exists( $key, $array ) || !is_array( $array[$key] ) ) {
 					$array[$key] = $value;
+				} else {
+					// The key already holds a child array (e.g. from
+					// an [is_list] sub-key), but we also received a
+					// plain scalar for the same key.  Store the
+					// scalar as a numeric entry inside the array so
+					// the value is not lost.  See T349900.
+					if ( $value !== '' && $value !== null ) {
+						$array[$key][] = $value;
+					}
 				}
 			} else {
 				array_push( $array, $value );
 			}
 		}
+	}
+
+	/**
+	 * Returns the target page as the inner part of a "[[$1]]" link in a message.
+	 * The ":" prefix shows File: and Category: pages as links, not as an image
+	 * or a category. An invalid target is escaped, so that it shows as text.
+	 *
+	 * @return string Wikitext
+	 */
+	private function getTargetLinkWikitext() {
+		$target = is_string( $this->mOptions['target'] ) ? $this->mOptions['target'] : '';
+		$targetTitle = Title::newFromText( $target );
+		if ( $targetTitle === null ) {
+			return wfEscapeWikiText( $target );
+		}
+		return ':' . $targetTitle->getFullText() . '|' . wfEscapeWikiText( $target );
 	}
 
 	/**
@@ -1281,6 +1345,16 @@ class PFAutoeditAPI extends ApiBase {
 		return true;
 	}
 
+	/** @inheritDoc */
+	public function needsToken() {
+		return 'csrf';
+	}
+
+	/** @inheritDoc */
+	public function mustBePosted() {
+		return true;
+	}
+
 	/**
 	 * Returns the array of allowed parameters (parameter name) => (default
 	 * value) or (parameter name) => (array with PARAM_* constants as keys)
@@ -1294,7 +1368,8 @@ class PFAutoeditAPI extends ApiBase {
 			'form' => null,
 			'target' => null,
 			'query' => null,
-			'preload' => null
+			'preload' => null,
+			'isautoedit' => false,
 		];
 	}
 
@@ -1310,7 +1385,8 @@ class PFAutoeditAPI extends ApiBase {
 			'form' => 'The form to use.',
 			'target' => 'The target page.',
 			'query' => 'The query string.',
-			'preload' => 'The name of a page to preload'
+			'preload' => 'The name of a page to preload',
+			'isautoedit' => 'Save only if the target page is in an allowed #autoedit namespace.',
 		];
 	}
 

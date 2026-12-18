@@ -143,7 +143,7 @@ class SolrResponseParser {
             foreach($this->body->stats->stats_fields as $p => $info) {
                 $property = $this->parsePropertyFromStats($p);
                 if (!is_null($property)) {
-                    if ($info->min == 0 && $info->max == 0) continue;
+                    if (($info->count ?? 0) === 0) continue;
                     $stat = new Stats($property,
                         $this->convertIfNecessary($info->min, $property->getType()),
                         $this->convertIfNecessary($info->max, $property->getType()),

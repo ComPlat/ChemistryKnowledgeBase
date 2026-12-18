@@ -3,10 +3,13 @@
 QUnit.module( 'ext.math.popup', () => {
 	QUnit.test( 'fetchPreviewForTitle sends only a valid QID to the REST API', function ( assert ) {
 		const restPaths = [];
-		this.sandbox.stub( mw.Rest.prototype, 'ajax' ).callsFake( ( path ) => {
+		this.sandbox.stub( mw.Rest.prototype, 'ajax', ( path ) => {
 			restPaths.push( path );
 			return $.Deferred().resolve( { title: 'Formula', extract: 'Formula extract' } ).promise();
 		} );
+		this.sandbox.stub( mw.Api.prototype, 'get' ).returns(
+			$.Deferred().resolve( { query: { pages: [ { title: 'Fallback', extract: 'Text' } ] } } ).promise()
+		);
 		const makeFormula = ( qid ) => {
 			const $formula = $( '<span>' )
 				.addClass( 'mwe-math-element' )
@@ -26,12 +29,10 @@ QUnit.module( 'ext.math.popup', () => {
 			const gateway = plugin.gateway;
 			return gateway.fetchPreviewForTitle( title, validFormula ).then( ( validModel ) => {
 				assert.strictEqual( validModel.title, 'Formula', 'A valid QID uses the formula preview' );
-				return gateway.fetchPreviewForTitle( title, invalidFormula ).then(
-					() => assert.true( false, 'An invalid QID must not resolve' ),
-					() => assert.true( true, 'An invalid QID is rejected' )
-				);
+				return gateway.fetchPreviewForTitle( title, invalidFormula );
 			} );
-		} ).then( () => {
+		} ).then( ( invalidModel ) => {
+			assert.strictEqual( invalidModel.title, 'Fallback', 'An invalid QID uses the page preview' );
 			assert.deepEqual( restPaths, [ '/math/v0/popup/html/42' ], 'Only the valid QID reaches the REST API' );
 		} );
 	} );

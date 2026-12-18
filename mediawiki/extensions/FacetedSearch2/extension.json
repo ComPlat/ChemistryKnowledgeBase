@@ -65,7 +65,12 @@
             "path": "/FacetedSearch2/v1/proxy/category-tree",
             "method": "POST",
             "class": "DIQA\\FacetedSearch2\\Endpoints\\CategoryTreeEndpoint"
-        }
+        },
+		{
+			"path": "/FacetedSearch2/v1/proxy/export-as-csv",
+			"method": "POST",
+			"class": "DIQA\\FacetedSearch2\\Endpoints\\GetCSVExportEndpoint"
+		}
 	],
 	"config_prefix": "fs2g",
 	"config": {
@@ -268,7 +273,11 @@
         "ShowEmptyNamespaces": {
           "value": false,
           "description": "Shows empty namespaces (with 0 results)"
-        }
+        },
+		"ExportConfiguration": {
+			"value": [],
+			"description": "Maps category names to a set of properties which should be exported. The empty category name is used if no category is selected."
+		}
 	},
 	"manifest_version": 2
 }

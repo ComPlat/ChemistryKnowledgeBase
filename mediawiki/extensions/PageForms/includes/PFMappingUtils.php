@@ -111,7 +111,11 @@ class PFMappingUtils {
 				break;
 			case 'displaytitle':
 				$isReverseLookup = ( array_key_exists( 'reverselookup', $args ) && ( $args['reverselookup'] == 'true' ) );
-				$mappedValues = self::getLabelsForTitles( $values, $isReverseLookup );
+				$mappedValues = self::getLabelsForTitles(
+					$values,
+					$isReverseLookup,
+					self::getNamespaceForValues( $args )
+				);
 				// @todo - why just array_values ?
 				break;
 		}
@@ -177,16 +181,7 @@ class PFMappingUtils {
 		$res = [];
 
 		if ( $templateExists ) {
-			$parser = PFUtils::getParser();
-			// If the form employs mapping templates to translate values to labels, PFMappingUtils
-			// fundamentally relies on the parser to render them. Since we might be outside a standard
-			// page rendering context (e.g. pfautocomplete API), we explicitly initialize an external
-			// parse sequence so that the template parsing succeeds without crashing.
-			if ( $parser->getOptions() === null ) {
-				wfDebugLog( 'PageForms', 'Parser uninitialized before mapping template. Initializing now.' );
-				$parserOptions = ParserOptions::newFromContext( RequestContext::getMain() );
-				$parser->startExternalParse( Title::newMainPage(), $parserOptions, Parser::OT_HTML, true );
-			}
+			$parser = self::createMappingParser();
 		}
 
 		foreach ( $values as $index => $value ) {
@@ -263,11 +258,7 @@ class PFMappingUtils {
 		string $translateMapping
 	) {
 		$res = [];
-		$parser = PFUtils::getParser();
-		if ( $parser->getOptions() === null ) {
-			$parserOptions = ParserOptions::newFromContext( RequestContext::getMain() );
-			$parser->startExternalParse( Title::newMainPage(), $parserOptions, Parser::OT_HTML, true );
-		}
+		$parser = self::createMappingParser();
 
 		foreach ( $values as $key ) {
 			$res[$key] = $parser->recursiveTagParse( '{{int:' . $translateMapping . $key . '}}' );
@@ -276,15 +267,36 @@ class PFMappingUtils {
 	}
 
 	/**
+	 * The namespace that "values from namespace" saves its values in.
+	 * Those values are page names without the namespace prefix, so they
+	 * must be looked up in that namespace. A field with several namespaces
+	 * saves prefixed page names, which need no default.
+	 *
+	 * @param array $args
+	 * @return int
+	 */
+	private static function getNamespaceForValues( array $args ): int {
+		$namespace = $args['values from namespace'] ?? '';
+		if ( $namespace === '' || $namespace === 'Main' || str_contains( $namespace, ',' ) ) {
+			return NS_MAIN;
+		}
+		$index = MediaWikiServices::getInstance()->getContentLanguage()
+			->getNsIndex( str_replace( ' ', '_', $namespace ) );
+		return $index === false ? NS_MAIN : $index;
+	}
+
+	/**
 	 * Get a named array of display titles
 	 *
 	 * @param array $values = pagenames
 	 * @param bool $doReverseLookup
+	 * @param int $defaultNamespace Namespace for values without a prefix
 	 * @return array
 	 */
 	public static function getLabelsForTitles(
 		array $values,
-		bool $doReverseLookup = false
+		bool $doReverseLookup = false,
+		int $defaultNamespace = NS_MAIN
 	) {
 		$labels = [];
 		$pageNamesForValues = [];
@@ -297,7 +309,7 @@ class PFMappingUtils {
 			// In some (rare) cases the provided key is the actual page name, resulting
 			// in errors when saving the form (since the display title was only shown).
 			if ( is_string( $k ) ) {
-				$titleFromKey = Title::newFromText( $k );
+				$titleFromKey = Title::newFromText( $k, $defaultNamespace );
 				if ( $titleFromKey instanceof Title && $titleFromKey->exists() ) {
 					$allTitles[] = $titleFromKey;
 					$pageNamesForValues[$k] = $titleFromKey->getPrefixedText();
@@ -311,7 +323,7 @@ class PFMappingUtils {
 				// Pages like "Pagename (foobar)" have parentheses in their
 				// actual title; without this check the regex below would
 				// incorrectly extract "foobar" as the page name.
-				$titleDirect = Title::newFromText( $value );
+				$titleDirect = Title::newFromText( $value, $defaultNamespace );
 				if ( $titleDirect instanceof Title && $titleDirect->exists() ) {
 					$pageNamesForValues[$value] = $titleDirect->getPrefixedText();
 					$allTitles[] = $titleDirect;
@@ -335,7 +347,7 @@ class PFMappingUtils {
 					$value = substr( $realPage, 0, -1 );
 				}
 			}
-			$titleInstance = Title::newFromText( $value );
+			$titleInstance = Title::newFromText( $value, $defaultNamespace );
 			// If the title is invalid, just leave the value as is
 			if ( $titleInstance === null ) {
 				continue;
@@ -390,6 +402,20 @@ class PFMappingUtils {
 			}
 		}
 		return $pages;
+	}
+
+	/**
+	 * Fresh parser in HTML mode for expanding mapping templates and {{int:}} labels.
+	 *
+	 * Callers such as pre-save transform leave the shared Parser service in OT_WIKI.
+	 * With Parsoid as the default page parser, a later legacy parse no longer resets
+	 * that instance to OT_HTML, so reusing it skips template expansion.
+	 */
+	private static function createMappingParser(): Parser {
+		$parser = MediaWikiServices::getInstance()->getParserFactory()->create();
+		$parserOptions = ParserOptions::newFromContext( RequestContext::getMain() );
+		$parser->startExternalParse( Title::newMainPage(), $parserOptions, Parser::OT_HTML, true );
+		return $parser;
 	}
 
 	/**

@@ -1,8 +1,13 @@
 <?php
 
+use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Linker\LinkRenderer;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Request\FauxRequest;
 use MediaWiki\Title\Title;
+use Wikimedia\Parsoid\Utils\ContentUtils;
+use Wikimedia\Parsoid\Utils\DOMCompat;
+use Wikimedia\Parsoid\Utils\DOMUtils;
 
 /**
  * Gets the form(s) used to edit a page, both for existing pages and for
@@ -35,7 +40,13 @@ class PFFormLinker {
 		return $props[$pageID]['PFDefaultForm'] ?? $props[$pageID]['SFDefaultForm'] ?? null;
 	}
 
-	public static function createPageWithForm( $title, $formName, $inQueryArr ) {
+	/**
+	 * @param Title $title
+	 * @param string $formName
+	 * @param array $inQueryArr
+	 * @param string[] $requesterNames Users who must be allowed to create the page
+	 */
+	public static function createPageWithForm( $title, $formName, $inQueryArr, array $requesterNames = [] ) {
 		/** @var PFFormPrinter $wgPageFormsFormPrinter */
 		global $wgPageFormsFormPrinter;
 
@@ -46,9 +57,12 @@ class PFFormLinker {
 		// Allow outside code to set/change the preloaded text.
 		MediaWikiServices::getInstance()->getHookContainer()->run( 'PageForms::EditFormPreloadText', [ &$preloadContent, $title, $formTitle ] );
 
+		// Do not let values from the current web request go into the page.
+		$context = new DerivativeContext( RequestContext::getMain() );
+		$context->setRequest( new FauxRequest() );
 		[ $formText, $pageText, $formPageTitle, $generatedPageName ] =
 			$wgPageFormsFormPrinter->formHTML(
-				RequestContext::getMain(), $formDefinition, false, false, null, $preloadContent,
+				$context, $formDefinition, false, false, null, $preloadContent,
 				'Some very long page name that will hopefully never get created ABCDEF123',
 				null, PFFormPrinter::CONTEXT_AUTOCREATE, $inQueryArr
 			);
@@ -65,9 +79,33 @@ class PFFormLinker {
 			}
 		}
 		$params['user_id'] = $userID;
+		$params['requesters'] = $requesterNames;
+		$params['create_only'] = true;
 		$params['page_text'] = $pageText;
 		$job = new PFCreatePageJob( $title, $params );
 		MediaWikiServices::getInstance()->getJobQueueGroup()->push( $job );
+	}
+
+	private static function isNonexistentPageFormEditable( Title $title ) {
+		global $wgContentNamespaces;
+		global $wgPageFormsLinkAllRedLinksToForms;
+
+		$namespace = $title->getNamespace();
+
+		// Quick check.
+		if ( $namespace == NS_SPECIAL ) {
+			return false;
+		}
+
+		if ( self::getDefaultFormForNamespace( $namespace ) !== null ) {
+			return true;
+		}
+
+		// If there's no default form, return true only if we're
+		// modifying "all" red links, and this is a link to a
+		// content namespace.
+		return $wgPageFormsLinkAllRedLinksToForms &&
+			in_array( $namespace, $wgContentNamespaces );
 	}
 
 	/**
@@ -86,42 +124,69 @@ class PFFormLinker {
 	 * @return true
 	 */
 	static function setBrokenLink( LinkRenderer $linkRenderer, $target, $isKnown, &$text, &$attribs, &$ret ) {
-		global $wgContentNamespaces;
-		global $wgPageFormsLinkAllRedLinksToForms;
-
 		// If it's not a broken (red) link, exit.
 		if ( $isKnown ) {
 			return true;
 		}
 
-		$namespace = $target->getNamespace();
-
-		// Quick check.
-		if ( $namespace == NS_SPECIAL ) {
-			return true;
-		}
-
-		if ( self::getDefaultFormForNamespace( $namespace ) !== null ) {
-			$title = Title::newFromLinkTarget( $target );
-			$attribs['href'] = $title->getLinkURL( [ 'action' => 'formedit', 'redlink' => '1' ] );
-			return true;
-		}
-
-		// If there's no default form, keep going only if we're
-		// modifying "all" red links, and this is a link to a
-		// content namespace.
-		if ( !$wgPageFormsLinkAllRedLinksToForms ||
-		!in_array( $namespace, $wgContentNamespaces ) ) {
-			return true;
-		}
-
-		// We're still here - change the link.
 		// The class of $target can be either Title or
 		// TitleValue.
 		$title = Title::newFromLinkTarget( $target );
-		$attribs['href'] = $title->getLinkURL( [ 'action' => 'formedit', 'redlink' => '1' ] );
+		if ( self::isNonexistentPageFormEditable( $title ) ) {
+			$attribs['href'] = $title->getLinkURL( [ 'action' => 'formedit', 'redlink' => '1' ] );
+		}
 
 		return true;
+	}
+
+	/**
+	 * Called by the ParserOutputPostCacheTransform hook.
+	 *
+	 * @param ParserOutput $parserOutput
+	 * @param string &$text
+	 * @param array &$options
+	 * @return void
+	 */
+	public static function setBrokenLinkParsoid( $parserOutput, &$text, &$options ): void {
+		if ( !str_contains( $text, 'mw:WikiLink' ) || !str_contains( $text, 'redlink=1' ) ) {
+			// Only run this if Parsoid was used (and the text contains broken links).
+			return;
+		}
+
+		$fragment = DOMUtils::parseHTMLToFragment( DOMCompat::newDocument( true ), $text );
+		$changed = false;
+		foreach ( DOMCompat::querySelectorAll( $fragment, 'a[rel~="mw:WikiLink"]' ) as $link ) {
+			if ( !DOMCompat::getClassList( $link )->contains( 'new' ) ) {
+				// Broken/red links only.
+				continue;
+			}
+
+			$href = $link->getAttribute( 'href' );
+			if ( $href == '' || !str_starts_with( $href, './' ) ) {
+				continue;
+			}
+
+			// Extract "A" from "./A?B#C" or "./A#B?C".
+			$path = explode( '?', explode( '#', substr( $href, 2 ), 2 )[0], 2 )[0];
+			$target = Title::newFromText( rawurldecode( $path ) );
+			if ( $target === null ) {
+				continue;
+			}
+
+			if ( !self::isNonexistentPageFormEditable( $target ) ) {
+				continue;
+			}
+
+			// If we're still here, it's a link to a nonexistent form-editable page -
+			// change "action=edit" to "action=formedit".
+			$newURL = preg_replace( '/([?&])action=edit(?=&|#|$)/', '$1action=formedit', $href );
+			$link->setAttribute( 'href', $newURL );
+			$changed = true;
+		}
+
+		if ( $changed ) {
+			$text = ContentUtils::toXML( $fragment, [ 'innerXML' => true ] );
+		}
 	}
 
 	/**

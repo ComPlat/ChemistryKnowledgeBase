@@ -122,7 +122,8 @@ class QueryAbuseLog extends ApiQueryBase {
 		$isCentral = $this->getConfig()->get( 'AbuseFilterIsCentral' );
 		$fld_wiki = $isCentral && isset( $prop['wiki'] );
 
-		if ( $fld_details ) {
+		if ( $fld_details || $params['filter'] ) {
+			// TODO: Tell which parameter requires the permission
 			$this->checkUserRightsAny( 'abusefilter-log-detail' );
 		}
 
@@ -201,9 +202,11 @@ class QueryAbuseLog extends ApiQueryBase {
 		$this->addFieldsIf( 'afl_actions', $fld_result );
 		$this->addFieldsIf( 'afl_wiki', $fld_wiki );
 
-		if ( $fld_filter ) {
+		if ( $fld_filter || !$canViewProtected ) {
 			$this->addTables( 'abuse_filter' );
-			$this->addFields( 'af_public_comments' );
+			if ( $fld_filter ) {
+				$this->addFields( 'af_public_comments' );
+			}
 
 			$this->addJoinConds( [
 				'abuse_filter' => [
@@ -247,6 +250,11 @@ class QueryAbuseLog extends ApiQueryBase {
 		}
 
 		$this->addWhereIf( [ 'afl_deleted' => 0 ], !$this->afPermManager->canSeeHiddenLogEntries( $performer ) );
+		if ( !$canViewProtected ) {
+			// Hits of protected local filters. For global filters, the rows are checked in the loop below.
+			$this->addWhere( '(afl_global = 1 OR af_hidden IS NULL OR ' .
+				$this->getDB()->bitAnd( 'af_hidden', Flags::FILTER_USES_PROTECTED_VARS ) . ' = 0)' );
+		}
 
 		if ( $searchFilters ) {
 			// @todo Avoid code duplication with SpecialAbuseLog::showList
@@ -308,6 +316,9 @@ class QueryAbuseLog extends ApiQueryBase {
 			$global = $row->afl_global;
 			$fullName = GlobalNameUtils::buildGlobalName( $filterID, $global );
 			$privacyLevel = $lookup->getFilter( $filterID, $global )->getPrivacyLevel();
+			if ( !$this->afPermManager->canSeeHitsOfFilter( $performer, $privacyLevel ) ) {
+				continue;
+			}
 			$canSeeDetails = $this->afPermManager->canSeeLogDetailsForFilter( $performer, $privacyLevel );
 
 			$entry = [];
@@ -350,11 +361,18 @@ class QueryAbuseLog extends ApiQueryBase {
 				if ( $canSeeDetails ) {
 					$vars = $this->afVariablesBlobStore->loadVarDump( $row );
 					$varManager = $this->afVariablesManager;
-					$entry['details'] = $varManager->exportAllVars( $vars );
+					$details = $varManager->exportAllVars( $vars );
 
+					// If the log contains protected variables the user cannot see, don't show them the
+					// details even if they can see the associated filter. Otherwise, the names of the
+					// protected variables show which variables the filter used.
 					$usedProtectedVars = $this->afPermManager
-						->getUsedProtectedVariables( array_keys( $entry['details'] ) );
-					if ( $usedProtectedVars ) {
+						->getUsedProtectedVariables( array_keys( $details ) );
+					if ( !$usedProtectedVars || $canViewProtected ) {
+						$entry['details'] = $details;
+					}
+
+					if ( $entry['details'] && $usedProtectedVars ) {
 						// Unset the variable if the user can't see protected variables
 						// Additionally, a protected variable is considered used if the key exists
 						// but since it can have a null value, check isset before logging access

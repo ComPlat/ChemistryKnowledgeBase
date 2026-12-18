@@ -75,17 +75,17 @@
         },
         {
             "name": "composer/installers",
-            "version": "v2.3.0",
-            "version_normalized": "2.3.0.0",
+            "version": "v2.4.0",
+            "version_normalized": "2.4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/installers.git",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/installers/zipball/12fb2dfe5e16183de69e784a7b84046c43d97e8e",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                "url": "https://api.github.com/repos/composer/installers/zipball/d4ed731e9e1a7c13de31273d536a718f3dffcb16",
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16",
                 "shasum": ""
             },
             "require": {
@@ -93,15 +93,15 @@
                 "php": "^7.2 || ^8.0"
             },
             "require-dev": {
-                "composer/composer": "^1.10.27 || ^2.7",
-                "composer/semver": "^1.7.2 || ^3.4.0",
-                "phpstan/phpstan": "^1.11",
-                "phpstan/phpstan-phpunit": "^1",
-                "symfony/phpunit-bridge": "^7.1.1",
-                "symfony/process": "^5 || ^6 || ^7"
+                "composer/composer": "^1.10.27 || ^2.7.8",
+                "composer/semver": "^1.7.2 || ^3.4.2",
+                "phpstan/phpstan": "^1.11.11",
+                "phpstan/phpstan-phpunit": "^1.4",
+                "phpunit/phpunit": "^8.5.39 || ^9.6.20",
+                "symfony/process": "^5 || ^6 || ^7.1.3"
             },
-            "time": "2024-06-24T20:46:46+00:00",
-            "published-time": "2024-06-24T21:01:36+00:00",
+            "time": "2026-12-14T08:57:49+00:00",
+            "published-time": "2026-12-14T08:58:49+00:00",
             "type": "composer-plugin",
             "extra": {
                 "class": "Composer\\Installers\\Plugin",
@@ -128,7 +128,6 @@
                 }
             ],
             "description": "A multi-framework Composer library installer",
-            "homepage": "https://composer.github.io/installers/",
             "keywords": [
                 "Dolibarr",
                 "Eliasis",
@@ -205,7 +204,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/installers/issues",
-                "source": "https://github.com/composer/installers/tree/v2.3.0"
+                "source": "https://github.com/composer/installers/tree/v2.4.0"
             },
             "funding": [
                 {
@@ -215,10 +214,6 @@
                 {
                     "url": "https://github.com/composer",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
-                    "type": "tidelift"
                 }
             ],
             "install-path": "./installers"
@@ -326,6 +321,7 @@
                 "symfony/phpunit-bridge": "^3 || ^7"
             },
             "time": "2024-09-19T14:15:21+00:00",
+            "published-time": "2024-09-19T14:15:34+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -664,12 +660,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/kkthek/faceted-search-2.git",
-                "reference": "c0c68ed8d0dc4c00ff06885d0e136df403edd716"
+                "reference": "4c0c44111c4ca7974c1fb085dbeb3ee3a5062d11"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kkthek/faceted-search-2/zipball/c0c68ed8d0dc4c00ff06885d0e136df403edd716",
-                "reference": "c0c68ed8d0dc4c00ff06885d0e136df403edd716",
+                "url": "https://api.github.com/repos/kkthek/faceted-search-2/zipball/4c0c44111c4ca7974c1fb085dbeb3ee3a5062d11",
+                "reference": "4c0c44111c4ca7974c1fb085dbeb3ee3a5062d11",
                 "shasum": ""
             },
             "require": {
@@ -692,8 +688,8 @@
             "require-dev": {
                 "phpunit/phpunit": "^12"
             },
-            "time": "2026-11-13T15:43:45+00:00",
-            "published-time": "2026-11-13T15:43:56+00:00",
+            "time": "2026-12-13T14:49:06+00:00",
+            "published-time": "2026-12-13T14:49:18+00:00",
             "default-branch": true,
             "type": "mediawiki-extension",
             "installation-source": "dist",
@@ -852,12 +848,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/kkthek/wiki-farm.git",
-                "reference": "8c015a25ee71f57db6601bb87fb31eff40ac7c56"
+                "reference": "c960493fd3846e550ffe78e9e648353b5cffcf9e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kkthek/wiki-farm/zipball/8c015a25ee71f57db6601bb87fb31eff40ac7c56",
-                "reference": "8c015a25ee71f57db6601bb87fb31eff40ac7c56",
+                "url": "https://api.github.com/repos/kkthek/wiki-farm/zipball/c960493fd3846e550ffe78e9e648353b5cffcf9e",
+                "reference": "c960493fd3846e550ffe78e9e648353b5cffcf9e",
                 "shasum": ""
             },
             "require": {
@@ -868,8 +864,8 @@
             "require-dev": {
                 "phpunit/phpunit": "^12"
             },
-            "time": "2026-10-16T11:52:54+00:00",
-            "published-time": "2026-10-29T12:55:09+00:00",
+            "time": "2026-12-03T16:10:19+00:00",
+            "published-time": "2026-12-03T16:10:33+00:00",
             "default-branch": true,
             "type": "mediawiki-extension",
             "installation-source": "dist",
@@ -1093,23 +1089,23 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.15.2",
-            "version_normalized": "7.15.2.0",
+            "version": "7.18.0",
+            "version_normalized": "7.18.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "744101956d78b7c1384d0cbf379db13e859167bf"
+                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/744101956d78b7c1384d0cbf379db13e859167bf",
-                "reference": "744101956d78b7c1384d0cbf379db13e859167bf",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
+                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "guzzlehttp/promises": "^2.5.1",
-                "guzzlehttp/psr7": "^2.13",
+                "guzzlehttp/promises": "^2.6.2",
+                "guzzlehttp/psr7": "^2.13.7",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -1122,7 +1118,7 @@
                 "bamarni/composer-bin-plugin": "^1.8.2",
                 "ext-curl": "*",
                 "guzzle/client-integration-tests": "3.0.3",
-                "guzzlehttp/test-server": "^0.7",
+                "guzzlehttp/test-server": "^0.8",
                 "php-http/message-factory": "^1.1",
                 "phpunit/phpunit": "^8.5.52 || ^9.6.34",
                 "psr/log": "^1.1 || ^2.0 || ^3.0"
@@ -1132,7 +1128,8 @@
                 "ext-intl": "Required for Internationalized Domain Name (IDN) support",
                 "psr/log": "Required for using the Log middleware"
             },
-            "time": "2026-07-26T23:23:20+00:00",
+            "time": "2026-12-10T17:25:01+00:00",
+            "published-time": "2026-12-10T17:25:51+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -1204,7 +1201,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.15.2"
+                "source": "https://github.com/guzzle/guzzle/tree/7.18.0"
             },
             "funding": [
                 {
@@ -1312,17 +1309,17 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.6",
-            "version_normalized": "2.13.6.0",
+            "version": "2.13.8",
+            "version_normalized": "2.13.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2"
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
-                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
                 "shasum": ""
             },
             "require": {
@@ -1346,8 +1343,8 @@
             "suggest": {
                 "laminas/laminas-httphandlerrunner": "Emit PSR-7 responses"
             },
-            "time": "2026-11-21T23:48:40+00:00",
-            "published-time": "2026-11-21T23:49:39+00:00",
+            "time": "2026-12-15T23:17:28+00:00",
+            "published-time": "2026-12-15T23:18:08+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -1415,7 +1412,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.6"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.8"
             },
             "funding": [
                 {
@@ -1610,6 +1607,7 @@
                 "phpunit/phpunit": "^4.8.35"
             },
             "time": "2026-05-04T18:54:58+00:00",
+            "published-time": "2026-05-04T18:58:37+00:00",
             "bin": [
                 "bin/validate-json"
             ],
@@ -1680,6 +1678,7 @@
                 "monolog/monolog": "Monolog, in order to do generate statistic from log >=1.2.0)"
             },
             "time": "2015-07-23T23:12:45+00:00",
+            "published-time": "2015-07-23T23:17:05+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1931,6 +1930,7 @@
                 "phpunit/phpunit": "^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0"
             },
             "time": "2025-10-10T12:53:17+00:00",
+            "published-time": "2025-10-10T12:53:45+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -2110,24 +2110,30 @@
         },
         {
             "name": "mediawiki/display-title",
-            "version": "4.1.0",
-            "version_normalized": "4.1.0.0",
+            "version": "4.2.0",
+            "version_normalized": "4.2.0.0",
             "source": {
                 "type": "git",
-                "url": "https://gerrit.wikimedia.org/r/mediawiki/extensions/DisplayTitle",
-                "reference": "12150161cfb2ff7d985536ed5d8cfd19da03dc9a"
+                "url": "https://github.com/wikimedia/mediawiki-extensions-DisplayTitle.git",
+                "reference": "6234bf0e841c7e6b135baf3e5ed44e14733dd6bc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-extensions-DisplayTitle/zipball/6234bf0e841c7e6b135baf3e5ed44e14733dd6bc",
+                "reference": "6234bf0e841c7e6b135baf3e5ed44e14733dd6bc",
+                "shasum": ""
             },
             "require-dev": {
-                "mediawiki/mediawiki-codesniffer": "47.0.0",
-                "mediawiki/mediawiki-phan-config": "0.15.1",
-                "mediawiki/minus-x": "1.1.3",
+                "mediawiki/mediawiki-codesniffer": "52.0.0",
+                "mediawiki/mediawiki-phan-config": "0.20.0",
+                "mediawiki/minus-x": "2.0.1",
                 "php-parallel-lint/php-console-highlighter": "1.0.0",
                 "php-parallel-lint/php-parallel-lint": "1.4.0"
             },
-            "time": "2025-08-19T18:25:31+00:00",
-            "published-time": "2025-09-02T07:49:40+00:00",
+            "time": "2026-12-03T04:17:18+00:00",
+            "published-time": "2026-12-03T21:22:24+00:00",
             "type": "mediawiki-extension",
-            "installation-source": "source",
+            "installation-source": "dist",
             "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
@@ -2139,21 +2145,25 @@
                 "mediawiki",
                 "wiki"
             ],
+            "support": {
+                "issues": "https://github.com/wikimedia/mediawiki-extensions-DisplayTitle/issues",
+                "source": "https://github.com/wikimedia/mediawiki-extensions-DisplayTitle/tree/4.2.0"
+            },
             "install-path": "../../extensions/DisplayTitle"
         },
         {
             "name": "mediawiki/page-forms",
-            "version": "6.0.11",
-            "version_normalized": "6.0.11.0",
+            "version": "6.2",
+            "version_normalized": "6.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/mediawiki-extensions-PageForms.git",
-                "reference": "88ad8f1805a11bb1c693ddd9e5311b059593344f"
+                "reference": "3bb0cc220f1df00a2ef51146d2f51a6dac2339d9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/mediawiki-extensions-PageForms/zipball/88ad8f1805a11bb1c693ddd9e5311b059593344f",
-                "reference": "88ad8f1805a11bb1c693ddd9e5311b059593344f",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-extensions-PageForms/zipball/3bb0cc220f1df00a2ef51146d2f51a6dac2339d9",
+                "reference": "3bb0cc220f1df00a2ef51146d2f51a6dac2339d9",
                 "shasum": ""
             },
             "require": {
@@ -2169,8 +2179,8 @@
             "suggest": {
                 "mediawiki/open-layers": "Allow us to use a local version of OpenLayers."
             },
-            "time": "2026-08-27T15:57:48+00:00",
-            "published-time": "2026-08-27T16:31:46+00:00",
+            "time": "2026-12-16T22:13:39+00:00",
+            "published-time": "2026-12-16T22:27:40+00:00",
             "type": "mediawiki-extension",
             "extra": {
                 "branch-alias": {
@@ -2203,7 +2213,7 @@
                 "wiki"
             ],
             "support": {
-                "source": "https://github.com/wikimedia/mediawiki-extensions-PageForms/tree/6.0.11"
+                "source": "https://github.com/wikimedia/mediawiki-extensions-PageForms/tree/6.2"
             },
             "install-path": "../../extensions/PageForms"
         },
@@ -2569,6 +2579,7 @@
                 "ruflin/elastica": "Allow sending log messages to an Elastic Search server"
             },
             "time": "2024-04-12T20:52:51+00:00",
+            "published-time": "2024-04-12T20:53:09+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -2808,6 +2819,7 @@
                 "phpunit/phpunit": "9.6.16"
             },
             "time": "2024-11-13T15:47:35+00:00",
+            "published-time": "2024-11-13T16:37:23+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2959,17 +2971,17 @@
         },
         {
             "name": "open-telemetry/context",
-            "version": "1.6.0",
-            "version_normalized": "1.6.0.0",
+            "version": "1.7.0",
+            "version_normalized": "1.7.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/context.git",
-                "reference": "711e7291d9cf8a984c059c5afd926e45ab444b7f"
+                "reference": "7105441b23cfa89fed4c701465648db7a973d945"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/context/zipball/711e7291d9cf8a984c059c5afd926e45ab444b7f",
-                "reference": "711e7291d9cf8a984c059c5afd926e45ab444b7f",
+                "url": "https://api.github.com/repos/opentelemetry-php/context/zipball/7105441b23cfa89fed4c701465648db7a973d945",
+                "reference": "7105441b23cfa89fed4c701465648db7a973d945",
                 "shasum": ""
             },
             "require": {
@@ -2978,12 +2990,12 @@
             "suggest": {
                 "ext-ffi": "To allow context switching in Fibers"
             },
-            "time": "2026-11-05T11:54:49+00:00",
-            "published-time": "2026-11-05T12:00:45+00:00",
+            "time": "2026-12-04T01:41:45+00:00",
+            "published-time": "2026-12-04T01:55:20+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "1.6.x-dev"
+                    "dev-main": "1.7.x-dev"
                 }
             },
             "installation-source": "dist",
@@ -3253,6 +3265,7 @@
                 "shasum": ""
             },
             "time": "2019-11-20T18:27:48+00:00",
+            "published-time": "2019-11-20T18:28:59+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3317,6 +3330,7 @@
                 "pear/net_smtp": "Install optionally via your project's composer.json"
             },
             "time": "2024-01-15T21:56:23+00:00",
+            "published-time": "2024-01-15T21:58:14+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3381,6 +3395,7 @@
                 "php": ">=5.2.0"
             },
             "time": "2024-03-10T20:20:27+00:00",
+            "published-time": "2024-03-10T20:23:15+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3442,6 +3457,7 @@
                 "pear/auth_sasl": "Install optionally via your project's composer.json"
             },
             "time": "2024-04-15T19:42:15+00:00",
+            "published-time": "2024-04-15T19:42:53+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3509,6 +3525,7 @@
                 "phpunit/phpunit": "*"
             },
             "time": "2015-03-22T15:48:19+00:00",
+            "published-time": "2018-09-09T07:18:18+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3569,6 +3586,7 @@
                 "phpunit/phpunit": ">=3.3.0"
             },
             "time": "2025-03-24T08:03:00+00:00",
+            "published-time": "2025-03-26T10:43:16+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -3693,6 +3711,7 @@
                 "phpunit/phpunit": "<9"
             },
             "time": "2021-03-21T15:43:46+00:00",
+            "published-time": "2021-03-21T15:44:58+00:00",
             "type": "class",
             "extra": {
                 "branch-alias": {
@@ -3735,17 +3754,17 @@
         },
         {
             "name": "php-http/discovery",
-            "version": "1.20.0",
-            "version_normalized": "1.20.0.0",
+            "version": "1.21.0",
+            "version_normalized": "1.21.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/discovery.git",
-                "reference": "82fe4c73ef3363caed49ff8dd1539ba06044910d"
+                "reference": "ada129ac8a187eadcd9ebaaa48ff6f989bd179f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/discovery/zipball/82fe4c73ef3363caed49ff8dd1539ba06044910d",
-                "reference": "82fe4c73ef3363caed49ff8dd1539ba06044910d",
+                "url": "https://api.github.com/repos/php-http/discovery/zipball/ada129ac8a187eadcd9ebaaa48ff6f989bd179f6",
+                "reference": "ada129ac8a187eadcd9ebaaa48ff6f989bd179f6",
                 "shasum": ""
             },
             "require": {
@@ -3765,15 +3784,14 @@
             },
             "require-dev": {
                 "composer/composer": "^1.0.2|^2.0",
-                "graham-campbell/phpspec-skip-example-extension": "^5.0",
                 "php-http/httplug": "^1.0 || ^2.0",
                 "php-http/message-factory": "^1.0",
-                "phpspec/phpspec": "^5.1 || ^6.1 || ^7.3",
+                "phpspec/phpspec": "^5.1 || ^6.1 || ^7.3 || ^8.0",
                 "sebastian/comparator": "^3.0.5 || ^4.0.8",
-                "symfony/phpunit-bridge": "^6.4.4 || ^7.0.1"
+                "symfony/phpunit-bridge": "^6.4.4 || ^7.0.1 || ^8.0"
             },
-            "time": "2024-10-02T11:20:13+00:00",
-            "published-time": "2024-10-02T11:21:00+00:00",
+            "time": "2026-11-29T13:21:59+00:00",
+            "published-time": "2026-11-29T13:22:22+00:00",
             "type": "composer-plugin",
             "extra": {
                 "class": "Http\\Discovery\\Composer\\Plugin",
@@ -3812,7 +3830,7 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/discovery/issues",
-                "source": "https://github.com/php-http/discovery/tree/1.20.0"
+                "source": "https://github.com/php-http/discovery/tree/1.21.0"
             },
             "install-path": "../php-http/discovery"
         },
@@ -4484,6 +4502,7 @@
                 "php": ">=7.4.0"
             },
             "time": "2021-11-05T16:50:12+00:00",
+            "published-time": "2021-11-05T16:53:52+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4536,6 +4555,7 @@
                 "psr/http-message": "^1.0 || ^2.0"
             },
             "time": "2023-09-23T14:17:50+00:00",
+            "published-time": "2023-09-23T14:18:12+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -4591,6 +4611,7 @@
                 "psr/http-message": "^1.0 || ^2.0"
             },
             "time": "2024-04-15T12:06:14+00:00",
+            "published-time": "2024-05-10T07:32:19+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -4648,6 +4669,7 @@
                 "php": "^7.2 || ^8.0"
             },
             "time": "2023-04-04T09:50:52+00:00",
+            "published-time": "2023-04-04T09:52:19+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -4704,6 +4726,7 @@
                 "php": ">=5.3.0"
             },
             "time": "2021-05-03T11:20:27+00:00",
+            "published-time": "2021-05-03T11:22:56+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -4816,6 +4839,7 @@
                 "phpunit/phpunit": "^5 || ^6.5"
             },
             "time": "2019-03-08T08:55:37+00:00",
+            "published-time": "2019-03-08T09:01:32+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -4991,17 +5015,17 @@
         },
         {
             "name": "smalot/pdfparser",
-            "version": "v2.13.1",
-            "version_normalized": "2.13.1.0",
+            "version": "v2.15.0",
+            "version_normalized": "2.15.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/smalot/pdfparser.git",
-                "reference": "a71c6dd38e60a995fdb4d36e4433b8b3557c65dc"
+                "reference": "5554d3d8e075332e591b6f16923ebc8bc0823e07"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smalot/pdfparser/zipball/a71c6dd38e60a995fdb4d36e4433b8b3557c65dc",
-                "reference": "a71c6dd38e60a995fdb4d36e4433b8b3557c65dc",
+                "url": "https://api.github.com/repos/smalot/pdfparser/zipball/5554d3d8e075332e591b6f16923ebc8bc0823e07",
+                "reference": "5554d3d8e075332e591b6f16923ebc8bc0823e07",
                 "shasum": ""
             },
             "require": {
@@ -5010,8 +5034,8 @@
                 "php": ">=7.1",
                 "symfony/polyfill-mbstring": "^1.18"
             },
-            "time": "2026-10-13T08:49:45+00:00",
-            "published-time": "2026-10-13T09:05:15+00:00",
+            "time": "2026-12-07T11:19:25+00:00",
+            "published-time": "2026-12-07T11:25:04+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -5040,7 +5064,7 @@
             ],
             "support": {
                 "issues": "https://github.com/smalot/pdfparser/issues",
-                "source": "https://github.com/smalot/pdfparser/tree/v2.13.1"
+                "source": "https://github.com/smalot/pdfparser/tree/v2.15.0"
             },
             "install-path": "../smalot/pdfparser"
         },
@@ -5138,6 +5162,7 @@
                 "php": ">=7.2"
             },
             "time": "2026-04-10T16:19:22+00:00",
+            "published-time": "2026-04-26T14:44:53+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -5221,6 +5246,7 @@
                 "php": ">=7.2"
             },
             "time": "2026-04-10T17:25:58+00:00",
+            "published-time": "2026-04-26T14:44:52+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -5304,6 +5330,7 @@
                 "php": ">=7.2"
             },
             "time": "2026-04-10T18:47:49+00:00",
+            "published-time": "2026-04-26T14:44:54+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -5387,6 +5414,7 @@
                 "php": ">=7.2"
             },
             "time": "2026-04-26T13:10:57+00:00",
+            "published-time": "2026-04-26T14:44:55+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -5750,6 +5778,7 @@
                 "phpunit/phpunit": "^8.5"
             },
             "time": "2021-12-21T11:46:59+00:00",
+            "published-time": "2021-12-21T11:49:41+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -5812,6 +5841,7 @@
                 "phpunit/phpunit": "9.6.16"
             },
             "time": "2024-10-15T12:55:13+00:00",
+            "published-time": "2024-10-15T13:16:05+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -5868,6 +5898,7 @@
                 "phpunit/phpunit": "^8.5"
             },
             "time": "2022-05-20T20:43:12+00:00",
+            "published-time": "2022-07-08T22:29:28+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -5925,6 +5956,7 @@
                 "wikimedia/update-history": "1.0.1"
             },
             "time": "2023-09-29T18:43:11+00:00",
+            "published-time": "2023-09-29T19:23:43+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -5980,6 +6012,7 @@
                 "ext-dba": "PHP extension for DBA access. Would be quicker than the PHP based fallback"
             },
             "time": "2023-07-24T18:27:07+00:00",
+            "published-time": "2023-07-24T18:35:23+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6043,6 +6076,7 @@
                 "phpunit/phpunit": "10.5.58"
             },
             "time": "2025-11-25T13:54:34+00:00",
+            "published-time": "2025-11-25T18:09:15+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6099,6 +6133,7 @@
                 "phpunit/phpunit": "^9.5"
             },
             "time": "2023-01-22T21:53:44+00:00",
+            "published-time": "2023-02-09T00:11:27+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6153,6 +6188,7 @@
                 "squizlabs/php_codesniffer": "~3.7.1"
             },
             "time": "2023-04-15T19:07:00+00:00",
+            "published-time": "2023-04-15T19:09:06+00:00",
             "type": "composer-plugin",
             "extra": {
                 "class": "Wikimedia\\Composer\\Merge\\V2\\MergePlugin",
@@ -6216,6 +6252,7 @@
                 "wikimedia/update-history": "^1.0.3"
             },
             "time": "2026-03-04T17:00:28+00:00",
+            "published-time": "2026-03-04T17:25:17+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6265,6 +6302,7 @@
                 "phpunit/phpunit": "9.6.16"
             },
             "time": "2024-08-06T19:37:16+00:00",
+            "published-time": "2025-07-30T17:42:50+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6325,6 +6363,7 @@
                 "phpunit/phpunit": "9.6.16"
             },
             "time": "2024-03-13T16:33:19+00:00",
+            "published-time": "2024-03-13T17:24:36+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6379,6 +6418,7 @@
                 "wikimedia/webidl": "^1.2.0"
             },
             "time": "2026-02-14T17:59:57+00:00",
+            "published-time": "2026-02-14T21:48:42+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6433,6 +6473,7 @@
                 "phpunit/phpunit": "9.5.28"
             },
             "time": "2023-09-28T00:40:02+00:00",
+            "published-time": "2023-09-30T00:50:37+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6488,6 +6529,7 @@
                 "wikimedia/update-history": "1.0.1"
             },
             "time": "2025-08-04T19:40:57+00:00",
+            "published-time": "2025-08-04T19:45:16+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6523,31 +6565,32 @@
         },
         {
             "name": "wikimedia/less.php",
-            "version": "v5.5.0",
-            "version_normalized": "5.5.0.0",
+            "version": "v5.5.2",
+            "version_normalized": "5.5.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/less.php.git",
-                "reference": "f12e470d4fb4478b8af759d4c5da99707af3db10"
+                "reference": "a95e2ff957f78f96ee5388c1b0db7203a485ea86"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/less.php/zipball/f12e470d4fb4478b8af759d4c5da99707af3db10",
-                "reference": "f12e470d4fb4478b8af759d4c5da99707af3db10",
+                "url": "https://api.github.com/repos/wikimedia/less.php/zipball/a95e2ff957f78f96ee5388c1b0db7203a485ea86",
+                "reference": "a95e2ff957f78f96ee5388c1b0db7203a485ea86",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.1"
             },
             "require-dev": {
-                "mediawiki/mediawiki-codesniffer": "48.0.0",
-                "mediawiki/mediawiki-phan-config": "0.17.0",
-                "mediawiki/minus-x": "1.1.3",
+                "mediawiki/mediawiki-codesniffer": "48.0.2",
+                "mediawiki/mediawiki-phan-config": "0.20.0",
+                "mediawiki/minus-x": "1.1.3 || 2.0.1",
                 "php-parallel-lint/php-console-highlighter": "1.0.0",
                 "php-parallel-lint/php-parallel-lint": "1.4.0",
-                "phpunit/phpunit": "10.5.58"
+                "phpunit/phpunit": "10.5.63"
             },
-            "time": "2025-12-18T22:27:01+00:00",
+            "time": "2026-12-01T14:08:34+00:00",
+            "published-time": "2026-12-01T14:21:11+00:00",
             "bin": [
                 "bin/lessc"
             ],
@@ -6595,43 +6638,44 @@
             ],
             "support": {
                 "issues": "https://github.com/wikimedia/less.php/issues",
-                "source": "https://github.com/wikimedia/less.php/tree/v5.5.0"
+                "source": "https://github.com/wikimedia/less.php/tree/v5.5.2"
             },
             "install-path": "../wikimedia/less.php"
         },
         {
             "name": "wikimedia/minify",
-            "version": "2.9.0",
-            "version_normalized": "2.9.0.0",
+            "version": "2.13.0",
+            "version_normalized": "2.13.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/mediawiki-libs-Minify.git",
-                "reference": "244bbb0c0acf0c1679078cc87cbc95c79ad9f33f"
+                "reference": "7539202113c2531d28f432864ede6e8e7d95e103"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/mediawiki-libs-Minify/zipball/244bbb0c0acf0c1679078cc87cbc95c79ad9f33f",
-                "reference": "244bbb0c0acf0c1679078cc87cbc95c79ad9f33f",
+                "url": "https://api.github.com/repos/wikimedia/mediawiki-libs-Minify/zipball/7539202113c2531d28f432864ede6e8e7d95e103",
+                "reference": "7539202113c2531d28f432864ede6e8e7d95e103",
                 "shasum": ""
             },
             "require": {
                 "ext-fileinfo": "*",
-                "ext-json": "*",
                 "ext-mbstring": "*",
                 "pear/net_url2": "~2.2.2",
-                "php": ">=7.4.3"
+                "php": ">=8.1"
             },
             "require-dev": {
-                "mediawiki/mediawiki-codesniffer": "46.0.0",
-                "mediawiki/mediawiki-phan-config": "0.15.1",
-                "mediawiki/minus-x": "1.1.3",
-                "ockcyp/covers-validator": "1.6.0",
+                "mck89/peast": "^1.16",
+                "mediawiki/mediawiki-codesniffer": "52.0.0",
+                "mediawiki/mediawiki-phan-config": "0.20.0",
+                "mediawiki/minus-x": "2.0.1",
+                "ockcyp/covers-validator": "1.7.0",
                 "php-parallel-lint/php-console-highlighter": "1.0.0",
                 "php-parallel-lint/php-parallel-lint": "1.4.0",
-                "phpunit/phpunit": "9.6.21",
-                "wikimedia/testing-access-wrapper": "~3.0.0"
+                "phpunit/phpunit": "10.5.63",
+                "wikimedia/testing-access-wrapper": "~4.0.0"
             },
-            "time": "2025-03-26T17:40:22+00:00",
+            "time": "2026-12-13T01:13:35+00:00",
+            "published-time": "2026-12-13T15:28:43+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6667,7 +6711,7 @@
             "description": "Minification of JavaScript code and CSS stylesheets.",
             "homepage": "https://gerrit.wikimedia.org/g/mediawiki/libs/Minify",
             "support": {
-                "source": "https://github.com/wikimedia/mediawiki-libs-Minify/tree/2.9.0"
+                "source": "https://github.com/wikimedia/mediawiki-libs-Minify/tree/2.13.0"
             },
             "install-path": "../wikimedia/minify"
         },
@@ -6699,6 +6743,7 @@
                 "phpunit/phpunit": "9.6.16"
             },
             "time": "2024-11-10T01:02:06+00:00",
+            "published-time": "2024-11-12T19:07:26+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6752,6 +6797,7 @@
                 "phpunit/phpunit": "^9.5"
             },
             "time": "2023-01-09T21:59:16+00:00",
+            "published-time": "2023-01-09T22:14:57+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6893,6 +6939,7 @@
                 "phpunit/phpunit": "9.6.16"
             },
             "time": "2024-08-13T06:23:24+00:00",
+            "published-time": "2024-10-15T13:22:20+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -6947,6 +6994,7 @@
                 "phpunit/phpunit": "9.6.16"
             },
             "time": "2024-11-10T02:02:15+00:00",
+            "published-time": "2024-11-11T01:56:20+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -7020,6 +7068,7 @@
                 "phpunit/phpunit": "9.6.16"
             },
             "time": "2024-11-11T07:47:06+00:00",
+            "published-time": "2024-11-12T00:46:47+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7087,6 +7136,7 @@
                 "wikimedia/update-history": "1.0.1"
             },
             "time": "2025-04-23T17:10:45+00:00",
+            "published-time": "2025-04-23T19:32:08+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7140,6 +7190,7 @@
                 "phpunit/phpunit": "9.6.21"
             },
             "time": "2024-11-12T19:37:08+00:00",
+            "published-time": "2024-11-12T20:00:10+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7192,6 +7243,7 @@
                 "wikimedia/testing-access-wrapper": "^1.0.0"
             },
             "time": "2022-07-20T12:56:10+00:00",
+            "published-time": "2022-07-29T04:37:14+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7244,6 +7296,7 @@
                 "phpunit/phpunit": "9.6.16"
             },
             "time": "2024-10-29T19:36:38+00:00",
+            "published-time": "2024-10-29T21:08:12+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7301,6 +7354,7 @@
                 "phpunit/phpunit": "9.6.21"
             },
             "time": "2024-11-08T15:57:49+00:00",
+            "published-time": "2024-11-09T14:25:19+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7361,6 +7415,7 @@
                 "psy/psysh": "~0.10.4"
             },
             "time": "2024-10-29T19:39:44+00:00",
+            "published-time": "2024-10-29T21:06:42+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7475,6 +7530,7 @@
                 "phpunit/phpunit": "9.5.28"
             },
             "time": "2023-09-29T18:53:03+00:00",
+            "published-time": "2023-09-29T18:58:42+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7535,6 +7591,7 @@
                 "ext-intl": "Optional extension, for improved performance. PHP code fallback is used instead if ext-intl is not present."
             },
             "time": "2023-04-17T20:37:19+00:00",
+            "published-time": "2023-08-29T11:47:53+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7587,6 +7644,7 @@
                 "phpunit/phpunit": "^8.5"
             },
             "time": "2021-08-23T19:25:32+00:00",
+            "published-time": "2021-08-23T22:06:25+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7642,6 +7700,7 @@
                 "wikimedia/update-history": "^1.0"
             },
             "time": "2025-04-28T22:47:37+00:00",
+            "published-time": "2025-04-28T22:49:58+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7687,6 +7746,7 @@
                 "phpunit/phpunit": "^8.5"
             },
             "time": "2021-08-04T23:56:47+00:00",
+            "published-time": "2021-08-05T00:15:34+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7747,6 +7807,7 @@
                 "phpunit/phpunit": "10.5.58"
             },
             "time": "2025-11-25T03:48:10+00:00",
+            "published-time": "2025-11-25T16:13:00+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -7869,6 +7930,7 @@
                 "phpunit/phpunit": ">=7"
             },
             "time": "2021-07-11T04:52:41+00:00",
+            "published-time": "2021-07-11T04:56:07+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {

@@ -785,9 +785,7 @@ abstract class Skin extends ContextSource {
 			$linkPage = $this->msg( 'pagecategorieslink' )->inContentLanguage()->text();
 			$pageCategoriesLinkTitle = Title::newFromText( $linkPage );
 			if ( $pageCategoriesLinkTitle ) {
-                $hookContainer = MediaWikiServices::getInstance()->getHookContainer();
-                $hookContainer->run('chem_categorylist', [$this->getOutput()->getTitle(), & $label]);
-                $link = $linkRenderer->makeLink($pageCategoriesLinkTitle, isset($label) && $label !== '' ? $label : $msg->text());
+				$link = $linkRenderer->makeLink( $pageCategoriesLinkTitle, $msg->text() );
 			} else {
 				$link = $msg->escaped();
 			}

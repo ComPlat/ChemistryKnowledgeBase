@@ -148,7 +148,8 @@ class PFAutocompleteAPI extends ApiBase {
 		$formattedData = [];
 		foreach ( $data as $key => $value ) {
 			if ( $map ) {
-				$formattedData[] = [ 'title' => $key, 'displaytitle' => $value ];
+				// PHP turns numeric string keys into integers.
+				$formattedData[] = [ 'title' => (string)$key, 'displaytitle' => $value ];
 			} else {
 				$formattedData[] = [ 'title' => $value ];
 			}
@@ -400,6 +401,12 @@ class PFAutocompleteAPI extends ApiBase {
 		}
 
 		if ( $baseCargoTable !== null && $baseCargoField !== null ) {
+			if ( preg_match( '/[\s=\.]/', $baseCargoTable ) ) {
+				throw new MWException( "Invalid value for base_cargo_table: $baseCargoTable" );
+			}
+			if ( preg_match( '/[\s=\.]/', $baseCargoField ) ) {
+				throw new MWException( "Invalid value for base_cargo_field: $baseCargoField" );
+			}
 			if ( $whereStr != '' ) {
 				$whereStr .= " AND ";
 			}

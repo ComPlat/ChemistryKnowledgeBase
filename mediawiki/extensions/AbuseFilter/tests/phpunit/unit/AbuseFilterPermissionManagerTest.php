@@ -168,15 +168,31 @@ class AbuseFilterPermissionManagerTest extends MediaWikiUnitTestCase {
 		yield 'can view private' => [ [ 'abusefilter-view-private' ], true ];
 		yield 'can view logs' => [ [ 'abusefilter-log-private' ], true ];
 		yield 'both' => [ [ 'abusefilter-view-private', 'abusefilter-log-private' ], true ];
+		yield 'sitewide blocked, can view private' => [ [ 'abusefilter-view-private' ], false, true ];
+		yield 'sitewide blocked, can view logs' => [ [ 'abusefilter-log-private' ], false, true ];
+		yield 'sitewide blocked, both' => [
+			[ 'abusefilter-view-private', 'abusefilter-log-private' ], false, true
+		];
 	}
 
 	/**
 	 * @param array $rights
 	 * @param bool $expected
+	 * @param bool $sitewideBlocked
 	 * @dataProvider provideCanViewPrivateFiltersLogs
 	 */
-	public function testCanViewPrivateFiltersLogs( array $rights, bool $expected ) {
-		$performer = $this->mockRegisteredAuthorityWithPermissions( $rights );
+	public function testCanViewPrivateFiltersLogs( array $rights, bool $expected, bool $sitewideBlocked = false ) {
+		if ( $sitewideBlocked ) {
+			$block = $this->createMock( DatabaseBlock::class );
+			$block->method( 'isSiteWide' )->willReturn( true );
+			$performer = $this->mockUserAuthorityWithBlock(
+				$this->mockRegisteredUltimateAuthority()->getUser(),
+				$block,
+				$rights
+			);
+		} else {
+			$performer = $this->mockRegisteredAuthorityWithPermissions( $rights );
+		}
 		$this->assertSame(
 			$expected,
 			$this->getPermMan()->canViewPrivateFiltersLogs( $performer )
@@ -260,6 +276,40 @@ class AbuseFilterPermissionManagerTest extends MediaWikiUnitTestCase {
 		$this->assertSame(
 			$expected,
 			$this->getPermMan()->canViewProtectedVariables( $performer )
+		);
+	}
+
+	public function provideCanSeeHitsOfFilter(): Generator {
+		$block = $this->createMock( DatabaseBlock::class );
+		$block->method( 'isSiteWide' )->willReturn( true );
+		$protectedRight = [ 'abusefilter-access-protected-vars' ];
+		yield 'public filter, no rights' => [ Flags::FILTER_PUBLIC, null, [], true ];
+		yield 'private filter, no rights' => [ Flags::FILTER_HIDDEN, null, [], true ];
+		yield 'protected filter, no rights' => [ Flags::FILTER_USES_PROTECTED_VARS, null, [], false ];
+		yield 'private and protected filter, no rights' =>
+			[ Flags::FILTER_HIDDEN | Flags::FILTER_USES_PROTECTED_VARS, null, [], false ];
+		yield 'protected filter, has right' => [ Flags::FILTER_USES_PROTECTED_VARS, null, $protectedRight, true ];
+		yield 'protected filter, has right, blocked' =>
+			[ Flags::FILTER_USES_PROTECTED_VARS, $block, $protectedRight, false ];
+	}
+
+	/**
+	 * @dataProvider provideCanSeeHitsOfFilter
+	 */
+	public function testCanSeeHitsOfFilter( int $privacyLevel, ?DatabaseBlock $block, array $rights, bool $expected ) {
+		if ( $block !== null ) {
+			$performer = $this->mockUserAuthorityWithBlock(
+				$this->mockRegisteredUltimateAuthority()->getUser(),
+				$block,
+				$rights
+			);
+		} else {
+			$performer = $this->mockRegisteredAuthorityWithPermissions( $rights );
+		}
+
+		$this->assertSame(
+			$expected,
+			$this->getPermMan()->canSeeHitsOfFilter( $performer, $privacyLevel )
 		);
 	}
 

@@ -168,8 +168,10 @@ class AbuseFilterPermissionManager {
 	 * @return bool
 	 */
 	public function canViewPrivateFiltersLogs( Authority $performer ): bool {
-		return $this->canViewPrivateFilters( $performer ) ||
-			$performer->isAllowed( 'abusefilter-log-private' );
+		$block = $performer->getBlock();
+		return ( $this->canViewPrivateFilters( $performer ) ||
+			$performer->isAllowed( 'abusefilter-log-private' ) ) &&
+			!( $block && $block->isSitewide() );
 	}
 
 	/**
@@ -194,6 +196,20 @@ class AbuseFilterPermissionManager {
 	 */
 	public function canRevertFilterActions( Authority $performer ): bool {
 		return $performer->isAllowed( 'abusefilter-revert' );
+	}
+
+	/**
+	 * Checks if a user can see the hits of a filter with the given privacy level: that a log entry
+	 * of the filter exists, in a list or when it is requested by its ID. The hits of a protected
+	 * filter show that a protected variable matched, so they need the right to view protected variables.
+	 * For the details of a log entry, see {@link self::canSeeLogDetailsForFilter}.
+	 *
+	 * @param Authority $performer
+	 * @param int $privacyLevel Bitmask of privacy flags
+	 * @return bool
+	 */
+	public function canSeeHitsOfFilter( Authority $performer, int $privacyLevel ): bool {
+		return !FilterUtils::isProtected( $privacyLevel ) || $this->canViewProtectedVariables( $performer );
 	}
 
 	/**

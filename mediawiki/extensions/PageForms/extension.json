@@ -1,7 +1,7 @@
 {
 	"name": "PageForms",
 	"namemsg": "pageforms-name",
-	"version": "6.0.11",
+	"version": "6.2",
 	"author": [
 		"Yaron Koren",
 		"Stephan Gambke",
@@ -445,7 +445,8 @@
 		},
 		"ext.pageforms.select2": {
 			"scripts": [
-				"libs/foreign/select2/select2.js",
+				"libs/PF_select2.js",
+				"libs/foreign/select2/select2.full.js",
 				"libs/foreign/jquery.mousewheel/jquery.mousewheel.js",
 				"libs/ext.pf.select2.base.js",
 				"libs/ext.pf.select2.tokens.js"
@@ -553,6 +554,7 @@
 		"ext.pageforms.spreadsheet": {
 			"scripts": [
 				"libs/foreign/jsuites/jsuites.js",
+				"libs/PF_jspreadsheet.js",
 				"libs/foreign/jspreadsheet/jexcel.js",
 				"libs/PF_spreadsheet.js",
 				"libs/PF_SpreadsheetAutocompleteWidget.js",
@@ -705,6 +707,7 @@
 		],
 		"MultiContentSave": "PFFormUtils::purgeCacheOnSave",
 		"HtmlPageLinkRendererEnd": "PFFormLinker::setBrokenLink",
+		"ParserOutputPostCacheTransform": "PFFormLinker::setBrokenLinkParsoid",
 		"AdminLinks": "PFHooks::addToAdminLinks",
 		"CargoTablesActionLinks": "PFHooks::addToCargoTablesLinks",
 		"CargoTablesSetAllowedActions": "PFHooks::addToCargoTablesColumns",

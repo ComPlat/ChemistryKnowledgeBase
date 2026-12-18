@@ -101,7 +101,7 @@
 				'border': 'none',
 				'overflow': 'hidden'
 			} )
-			.load( loadFrameHandler )
+			.on( 'load', loadFrameHandler )
 			.appendTo( $previewpane );
 
 		}
@@ -118,7 +118,12 @@
 	/**
 	 * Called when the preview button was clicked
 	 */
-	const previewButtonClickedHandler = function handlePreviewButtonClicked() {
+	const previewButtonClickedHandler = function handlePreviewButtonClicked( event ) {
+
+		if ( event ) {
+			// Avoid a browser reload - possibly only needed for MW 1.43
+			event.preventDefault();
+		}
 
 		if ( !validateAll() ) {
 			return;
@@ -127,7 +132,8 @@
 		// data array to be sent to the server
 		const data = {
 			action: 'pfautoedit',
-			format: 'json'
+			format: 'json',
+			token: mw.user.tokens.get( 'csrfToken' )
 		};
 
 		// do we have a URL like .../index.php?title=pagename&action=formedit ?

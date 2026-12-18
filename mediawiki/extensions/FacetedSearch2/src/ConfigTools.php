@@ -6,6 +6,7 @@ use DIQA\FacetedSearch2\ElasticSearch\ElasticSearchQueryClient;
 use DIQA\FacetedSearch2\ElasticSearch\ElasticSearchUpdateClient;
 use DIQA\FacetedSearch2\Model\Common\Datatype;
 use DIQA\FacetedSearch2\Model\Common\Property;
+use DIQA\FacetedSearch2\Model\Request\DocumentQuery;
 use DIQA\FacetedSearch2\Solr\SolrRequestClient;
 use DIQA\FacetedSearch2\Solr\SolrUpdateClient;
 use DIQA\FacetedSearch2\Utils\ArrayTools;
@@ -45,7 +46,7 @@ class ConfigTools
         }
         global $fs2gHeaderControlOrder;
         if (count($fs2gHeaderControlOrder) === 0) {
-            $fs2gHeaderControlOrder = ["sortView", "searchView", "saveSearchLink",  "exportQueryLinks", "createArticleLink"];
+            $fs2gHeaderControlOrder = ["sortView", "searchView", "saveSearchLink",  "exportQueryLinks", "exportSearchAsCsv", "createArticleLink"];
         }
     }
 
@@ -67,6 +68,22 @@ class ConfigTools
             }
         }
         return array_unique($allowedNamespaces);
+    }
+
+    public static function getExportedCsvProperties(DocumentQuery $query): array
+    {
+        global $fs2gExportConfiguration;
+        $propertiesToExport = [];
+        foreach($fs2gExportConfiguration as $category => $properties) {
+            if ($category === '' && count($query->getCategoryFacets()) === 0) {
+                $propertiesToExport = array_merge($propertiesToExport, $properties);
+                break;
+            }
+            if(in_array($category, $query->getCategoryFacets())) {
+                $propertiesToExport = array_merge($propertiesToExport, $properties);
+            }
+        }
+        return array_unique($propertiesToExport);
     }
 
     public static function getPropertiesForAnnotations($fs2gAnnotationsInSnippet): array

@@ -118,6 +118,7 @@ div.fs-export-link-box {
     display: flex;
     justify-content: center;
     flex-direction: column;
+    cursor: pointer;
 }
 
 a.fs-export-link {
@@ -144,7 +145,19 @@ a.fs-export-link {
     margin-top: 10px;
 }
 
+/**
+ * Annotations snippets
+ */
+.fs-all-properties {
+    max-width: 800px;
+}
+.fs-annotation-snippet-row-even {
+    background: #EEF3FF;
+}
 
+.fs-annotation-snippet-row-odd {
+    background: white;
+}
 
 .fs-annotation-snippet {
     border: grey solid 1px;
@@ -157,11 +170,11 @@ a.fs-export-link {
 }
 
 div.promoted {
-    background: lightpink;
+    background: beige;
 }
 
 div.demoted {
-    background: lightgray;
+    background: gray;
 }
 
 /**

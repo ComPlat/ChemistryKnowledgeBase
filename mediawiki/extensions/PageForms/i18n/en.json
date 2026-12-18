@@ -33,6 +33,7 @@
 	"apihelp-pfautoedit-param-target": "The name of the page to be created or edited",
 	"apihelp-pfautoedit-param-query": "The query string",
 	"apihelp-pfautoedit-param-preload": "The name of a page to preload in the form",
+	"apihelp-pfautoedit-param-isautoedit": "Whether this is truly an autoedit, called from the #autoedit or #autoedit_rating functions",
 	"createproperty": "Create a property",
 	"pf-createproperty-with-name": "Create property: $1",
 	"pf_createproperty_allowedvalsinput": "To only allow certain values, enter the list of values, separated by commas (if a value contains a comma, replace it with \"\\,\"):",
@@ -317,5 +318,8 @@
 	"pf-blankexturl": "Blank external URL value.",
 	"pf-externalpageempty": "External page contains no contents.",
 	"pf-externalpagebadjson": "Could not parse JSON in external page.",
-	"pf-automatic-rename": "Automatic rename based on page name formula"
+	"pf-automatic-rename": "Automatic rename based on page name formula",
+	"pf-expand-all-collapsed": "Expand all collapsed parts of the form",
+	"pf-formdefinition-no-template-name": "Error: a template name must be specified in each \"for template\" tag.",
+	"pf-formdefinition-end-template-params": "Error in form definition: 'end template' tag cannot contain any additional parameters."
 }

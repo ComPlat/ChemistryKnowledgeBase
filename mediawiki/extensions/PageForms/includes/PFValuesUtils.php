@@ -313,6 +313,7 @@ SERVICE wikibase:label { bd:serviceParam wikibase:language \"" . $wgLanguageCode
 					$tables[] = 'linktarget';
 					$join['linktarget'] = [ 'JOIN', 'cl_target_id = lt_id' ];
 					$conditions['lt_title'] = $category;
+					$conditions['lt_namespace'] = NS_CATEGORY;
 				}
 				if ( $wgPageFormsUseDisplayTitle ) {
 					$tables['pp_displaytitle'] = 'page_props';
@@ -374,7 +375,8 @@ SERVICE wikibase:label { bd:serviceParam wikibase:language \"" . $wgLanguageCode
 								continue;
 							}
 							$cur_value = $cur_title->getPrefixedText();
-							if ( !in_array( $cur_value, $pages ) ) {
+							// $pages is keyed by "name@".
+							if ( !array_key_exists( $cur_value . '@', $pages ) ) {
 								if ( array_key_exists( 'pp_displaytitle_value', $row ) &&
 									( $row[ 'pp_displaytitle_value' ] ) !== null &&
 									trim( str_replace( '&#160;', '', strip_tags( $row[ 'pp_displaytitle_value' ] ) ) ) !== '' ) {
@@ -478,12 +480,7 @@ SERVICE wikibase:label { bd:serviceParam wikibase:language \"" . $wgLanguageCode
 				$titles, [ 'displaytitle', 'defaultsort' ]
 			);
 			foreach ( $titles as $title ) {
-				if ( array_key_exists( $title->getArticleID(), $properties ) ) {
-					$titleprops = $properties[$title->getArticleID()];
-				} else {
-					$titleprops = [];
-				}
-
+				$titleprops = $properties[$title->getArticleID()] ?? [];
 				$titleText = $title->getPrefixedText();
 				if ( array_key_exists( 'displaytitle', $titleprops ) &&
 					trim( str_replace( '&#160;', '', strip_tags( $titleprops['displaytitle'] ) ) ) !== '' ) {
@@ -491,11 +488,7 @@ SERVICE wikibase:label { bd:serviceParam wikibase:language \"" . $wgLanguageCode
 				} else {
 					$pages[$titleText] = $titleText;
 				}
-				if ( array_key_exists( 'defaultsort', $titleprops ) ) {
-					$sortkeys[$titleText] = $titleprops['defaultsort'];
-				} else {
-					$sortkeys[$titleText] = $titleText;
-				}
+				$sortkeys[$titleText] = $titleprops['defaultsort'] ?? $titleText;
 			}
 		}
 

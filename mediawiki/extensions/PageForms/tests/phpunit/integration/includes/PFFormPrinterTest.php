@@ -102,6 +102,41 @@ class PFFormPrinterTest extends MediaWikiIntegrationTestCase {
 	// Tests for page sections in the formHTML() method
 
 	/**
+	 * A hook can deny the edit while MediaWiki reports no permission error.
+	 * The form is then disabled, but the user must still be told why instead
+	 * of getting an empty message.
+	 *
+	 * @covers \PFFormPrinter::formHTML
+	 */
+	public function testFormHTMLShowsPermissionErrorWhenHookDeniesEdit(): void {
+		global $wgPageFormsFormPrinter;
+
+		$context = \RequestContext::getMain();
+		$context->setTitle( $this->getTitle() );
+		$context->setUser( $this->getTestUser()->getUser() );
+		$out = $context->getOutput();
+		$out->setPageTitle( 'PFTestUntouchedTitle' );
+		$out->clearHTML();
+
+		$this->setTemporaryHook(
+			'PageForms::UserCanEditPage',
+			static function ( $pageTitle, &$userCanEditPage ) {
+				$userCanEditPage = false;
+				return true;
+			}
+		);
+
+		$wgPageFormsFormPrinter->formHTML(
+			$context, '{{{standard input|save}}}', false, false, null, null,
+			'PFTestHookPermissionPage', null, \PFFormPrinter::CONTEXT_REGULAR, []
+		);
+
+		$html = $out->getHTML();
+		$this->assertStringContainsString( 'permissions-errors', $html );
+		$this->assertStringContainsString( 'permission', strtolower( $html ) );
+	}
+
+	/**
 	 * @dataProvider pageSectionDataProvider
 	 */
 	public function testPageSectionsWithoutExistingPages( $setup, $expected ) {
@@ -1111,6 +1146,43 @@ class PFFormPrinterTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
+	 * A new page has no free text at all. With 'onlyinclude free text' the
+	 * stripping step must not pass a null to str_replace(). Our free-text
+	 * handling always yields a string, so rendering such a form must succeed.
+	 *
+	 * @covers \PFFormPrinter::formHTML
+	 */
+	public function testFormHTMLOnlyIncludeFreeTextForNewPageDoesNotCrash(): void {
+		global $wgPageFormsFormPrinter;
+
+		$this->createPage( 'Template:OnlyIncludeFreeTextTest', '|Field=' );
+
+		$formDef = "{{{info|onlyinclude free text}}}\n"
+			. "{{{for template|OnlyIncludeFreeTextTest}}}\n"
+			. "{{{field|Field}}}\n"
+			. "{{{end template}}}\n"
+			. "{{{standard input|save}}}";
+
+		$context = \RequestContext::getMain();
+		$context->setUser( self::getTestUser()->getUser() );
+
+		[ $formText, , , ] = $wgPageFormsFormPrinter->formHTML(
+			$context,
+			$formDef,
+			false,
+			false,
+			null,
+			'OnlyIncludeFreeTextNewPage',
+			null,
+			null,
+			\PFFormPrinter::CONTEXT_REGULAR,
+			[]
+		);
+
+		$this->assertStringContainsString( 'pf_free_text', $formText );
+	}
+
+	/**
 	 * Integration test for formHTML covering standard input processing
 	 * Tests lines 1508-1534 where standard input buttons (summary, save, preview, etc.) are rendered
 	 * @covers \PFFormPrinter::formHTML
@@ -1139,6 +1211,39 @@ class PFFormPrinterTest extends MediaWikiIntegrationTestCase {
 
 		// Standard input buttons should be rendered
 		$this->assertStringContainsString( 'Save', $formText, 'Save button should be rendered' );
+	}
+
+	/**
+	 * A form tag at the end of a template/parser-function call must not have
+	 * the enclosing call's closing braces swallowed into the tag. PF protects
+	 * tags with strip markers before parsing, so the tag comes back with just
+	 * its own three closing braces and the call stays closed.
+	 *
+	 * @covers \PFFormUtils::getFormDefinition
+	 */
+	public function testFormTagAtEndOfTemplateCallKeepsItsOwnBraces(): void {
+		global $wgPageFormsFormPrinter;
+
+		$this->createPage( 'Template:PFFormTagWrapper', '{{{1}}}' );
+
+		$context = \RequestContext::getMain();
+		$context->setUser( self::getTestUser()->getUser() );
+
+		[ $formText, , , ] = $wgPageFormsFormPrinter->formHTML(
+			$context,
+			'{{PFFormTagWrapper|{{{standard input|save}}}}}',
+			false,
+			false,
+			null,
+			'FormTagWrapperPage',
+			null,
+			null,
+			\PFFormPrinter::CONTEXT_REGULAR,
+			[]
+		);
+
+		$this->assertStringContainsString( 'Save', $formText );
+		$this->assertStringNotContainsString( 'PFFormTagWrapper', $formText );
 	}
 
 	/**
@@ -1747,7 +1852,7 @@ class PFFormPrinterTest extends MediaWikiIntegrationTestCase {
 		return $pageTitle;
 	}
 
-	public function cargoBasedMappingDataProvider() {
+	public static function cargoBasedMappingDataProvider() {
 		return [
 			'list values: mapped and partially unmapped' => [
 				[
@@ -3214,7 +3319,7 @@ class PFFormPrinterTest extends MediaWikiIntegrationTestCase {
 	/**
 	 * Data provider method
 	 */
-	public function getDefaultInputTypeSMWDataProvider(): array {
+	public static function getDefaultInputTypeSMWDataProvider(): array {
 		return [
 			'single_found' => [ false, 'Text', 'textbox' ],
 			'single_not_found' => [ false, 'NonExistentType', null ],
@@ -3242,7 +3347,7 @@ class PFFormPrinterTest extends MediaWikiIntegrationTestCase {
 	/**
 	 * Data provider method
 	 */
-	public function getDefaultInputTypeCargoDataProvider(): array {
+	public static function getDefaultInputTypeCargoDataProvider(): array {
 		return [
 			'single_found' => [ false, 'String', 'text' ],
 			'single_not_found' => [ false, 'NonExistentType', null ],
@@ -3271,7 +3376,7 @@ class PFFormPrinterTest extends MediaWikiIntegrationTestCase {
 	/**
 	 * Data provider method
 	 */
-	public function getPossibleInputTypesSMWDataProvider(): array {
+	public static function getPossibleInputTypesSMWDataProvider(): array {
 		return [
 			'single_found' => [ false, 'Text', [ 'textbox', 'textarea', 'text' ] ],
 			'single_not_found' => [ false, 'NonExistentType', [] ],
@@ -3300,7 +3405,7 @@ class PFFormPrinterTest extends MediaWikiIntegrationTestCase {
 	/**
 	 * Data provider method
 	 */
-	public function getPossibleInputTypesCargoDataProvider(): array {
+	public static function getPossibleInputTypesCargoDataProvider(): array {
 		return [
 			'single_found' => [ false, 'String', [ 'text with autocomplete', 'textarea with autocomplete', 'combobox', 'tree', 'tokens' ] ],
 			'single_not_found' => [ false, 'NonExistentType', [] ],
@@ -3336,6 +3441,54 @@ class PFFormPrinterTest extends MediaWikiIntegrationTestCase {
 		$reflection = new \ReflectionClass( get_class( $pfFormPrinter ) );
 		$property = $reflection->getProperty( $propertyName );
 		$property->setValue( $pfFormPrinter, $value );
+	}
+
+	/**
+	 * The end-template error used to embed <div class="error"> in the exception
+	 * message. Callers escape that message before adding their own error box,
+	 * which made the literal tags visible to the user.
+	 */
+	public function testFormDefinitionExceptionMessageIsPlainText(): void {
+		global $wgPageFormsFormPrinter;
+		static $cachedTestUser = null;
+
+		if ( $cachedTestUser === null ) {
+			$cachedTestUser = self::getTestUser()->getUser();
+		}
+
+		$context = RequestContext::getMain();
+		$context->setTitle( $this->getTitle() );
+		$context->setUser( $cachedTestUser );
+		$context->setRequest( new FauxRequest( [], true ) );
+
+		try {
+			$wgPageFormsFormPrinter->formHTML(
+				$context,
+				"{{{for template|TBadEnd}}}\n{{{end template|extra}}}",
+				true,
+				false,
+				null,
+				null,
+				'TestStringForFormPageTitle',
+				null,
+				\PFFormPrinter::CONTEXT_REGULAR,
+				[]
+			);
+			$this->fail( 'Expected an MWException for extra end-template parameters.' );
+		} catch ( \MWException $e ) {
+			$message = $e->getMessage();
+		}
+
+		$this->assertSame(
+			"Error in form definition: 'end template' tag cannot contain any additional parameters.",
+			$message
+		);
+		$this->assertStringNotContainsString( '<', $message );
+		$this->assertSame(
+			'<div class="error">Error in form definition: \'end template\' tag ' .
+				'cannot contain any additional parameters.</div>',
+			\MediaWiki\Html\Html::element( 'div', [ 'class' => 'error' ], $message )
+		);
 	}
 }
 // phpcs:enable Generic.Files.OneObjectStructurePerFile.MultipleFound

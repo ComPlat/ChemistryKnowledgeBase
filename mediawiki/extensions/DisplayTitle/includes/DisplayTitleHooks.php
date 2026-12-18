@@ -28,15 +28,10 @@ class DisplayTitleHooks implements
 	SelfLinkBeginHook,
 	SkinTemplateNavigation__UniversalHook
 {
-	private DisplayTitleService $displayTitleService;
-	private NamespaceInfo $namespaceInfo;
-
 	public function __construct(
-		DisplayTitleService $displayTitleService,
-		NamespaceInfo $namespaceInfo
+		private readonly DisplayTitleService $displayTitleService,
+		private readonly NamespaceInfo $namespaceInfo,
 	) {
-		$this->displayTitleService = $displayTitleService;
-		$this->namespaceInfo = $namespaceInfo;
 	}
 
 	/**
@@ -63,8 +58,12 @@ class DisplayTitleHooks implements
 	 */
 	public function getdisplaytitleParserFunction( Parser $parser, string $pagename ): string {
 		$title = Title::newFromText( $pagename );
+		$originalPagename = $pagename;
 		if ( $title !== null ) {
 			$this->displayTitleService->getDisplayTitle( $title, $pagename );
+		}
+		if ( $pagename === null ) {
+			return $originalPagename;
 		}
 		return $pagename;
 	}
@@ -127,6 +126,26 @@ class DisplayTitleHooks implements
 				true
 			);
 		}
+	}
+
+	/**
+	 * Implements ParserOutputPostCacheTransform hook.
+	 * See https://www.mediawiki.org/wiki/Manual:Hooks/ParserOutputPostCacheTransform
+	 * Handle links in Parsoid output, which does not run the link hooks above.
+	 *
+	 * @since 4.2
+	 * @param ParserOutput $parserOutput
+	 * @param string &$text
+	 * @param array &$options
+	 */
+	public function onParserOutputPostCacheTransform( $parserOutput, &$text, &$options ): void {
+		if ( !str_contains( $text, 'mw:WikiLink' ) ) {
+			return;
+		}
+		$pageTitle = RequestContext::getMain()->hasTitle() ?
+			RequestContext::getMain()->getTitle()->getPrefixedText() :
+			null;
+		$text = $this->displayTitleService->handleParsoidLinks( $text, $pageTitle );
 	}
 
 	/**

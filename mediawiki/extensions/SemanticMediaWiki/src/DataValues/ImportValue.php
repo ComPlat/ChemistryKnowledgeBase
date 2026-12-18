@@ -219,7 +219,7 @@ class ImportValue extends DataValue {
 	}
 
 	public function getNS(): string {
-		return strpos($this->uri, "[") === 0 ? substr($this->uri, 1) : $this->uri;
+		return $this->uri;
 	}
 
 	public function getNSID(): string {
